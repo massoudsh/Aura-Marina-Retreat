@@ -146,3 +146,4 @@ Aura-Marina-Retreat/
 | All UI strings (EN+ES) | `src/i18n/en.json` + `es.json` |
 | Launch QA checklist | `docs/qa-checklist.md` |
 | SEO meta tags (all pages) | `pages/footer-seo.md` |
+| Docker build & deployment | `docs/docker.md` |

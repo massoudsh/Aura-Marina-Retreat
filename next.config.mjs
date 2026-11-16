@@ -4,6 +4,8 @@ const withNextIntl = createNextIntlPlugin('./lib/i18n.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Self-contained server bundle for the Docker runtime stage.
+  output: 'standalone',
   webpack: (config) => {
     config.output.hashFunction = 'xxhash64';
     return config;

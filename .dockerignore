@@ -1,0 +1,38 @@
+# ── Version control ─────────────────────────────────────────────────────────
+.git
+.gitignore
+
+# ── Dependencies / build output (rebuilt inside the image) ──────────────────
+node_modules
+.next
+out
+build
+coverage
+public/uploads
+*.tsbuildinfo
+
+# ── Secrets and local environment ──────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Local tooling and workspace metadata ───────────────────────────────────
+.noqte
+.vercel
+.vscode
+.idea
+
+# ── Tests, docs and source-only assets not needed at runtime ───────────────
+__tests__
+docs
+outputs
+assets
+content
+BACKLOG.md
+README.md
+LICENSE
+
+# ── OS / editor noise ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
