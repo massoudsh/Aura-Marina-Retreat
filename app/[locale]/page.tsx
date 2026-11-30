@@ -4,7 +4,7 @@ import ValueProps from '@/components/sections/ValueProps';
 import MarketReadyFeatures from '@/components/sections/MarketReadyFeatures';
 import PackageTeaser from '@/components/sections/PackageTeaser';
 import BookingBanner from '@/components/sections/BookingBanner';
-import Testimonials from '@/components/sections/Testimonials';
+import ReviewHighlights from '@/components/sections/ReviewHighlights';
 import Gallery from '@/components/sections/Gallery';
 import FAQSection from '@/components/sections/FAQSection';
 import { FadeIn } from '@/components/ui/FadeIn';
@@ -60,13 +60,14 @@ export default async function HomePage({ params: { locale } }: { params: { local
           cta={{ text: pkg.cta, href: pkg.ctaHref }}
           imageSrc={siteImages.dayJourney}
           locale={locale}
+          saveId="sunset-harmony"
         />
       </FadeIn>
 
       <Gallery locale={locale} />
 
       <FadeIn>
-        <Testimonials locale={locale} />
+        <ReviewHighlights locale={locale} />
       </FadeIn>
 
       <FAQSection locale={locale} />

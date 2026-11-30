@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import SaveButton from '@/components/ui/SaveButton';
 import { formatToman, t } from '@/lib/utils';
 import type { Locale } from '@/types';
 
@@ -11,9 +12,10 @@ interface PackageTeaserProps {
   cta: { text: string; href: string };
   imageSrc: string;
   locale: Locale;
+  saveId?: string;
 }
 
-export default function PackageTeaser({ label, title, description, priceFrom, priceEur, cta, imageSrc, locale }: PackageTeaserProps) {
+export default function PackageTeaser({ label, title, description, priceFrom, priceEur, cta, imageSrc, locale, saveId }: PackageTeaserProps) {
   const toman = priceEur === undefined ? null : formatToman(priceEur);
   return (
     <section className="section-padding bg-soul">
@@ -53,7 +55,10 @@ export default function PackageTeaser({ label, title, description, priceFrom, pr
               fa: 'زمان‌بندی بیعانه و مانده پیش از تأیید به‌صورت شخصی توافق می‌شود.',
             })}
           </p>
-          <a href={cta.href} className="btn btn-primary">{cta.text}</a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href={cta.href} className="btn btn-primary">{cta.text}</a>
+            {saveId && <SaveButton id={saveId} locale={locale} tone="ghost" />}
+          </div>
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import SavedLink from '@/components/ui/SavedLink';
 import { ui } from '@/src/components/ui.copy';
 import { LOCALES, type Locale } from '@/types';
 
@@ -76,6 +77,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
 
           {/* Right: Lang toggle + CTA */}
           <div className="hidden lg:flex items-center gap-6">
+            <SavedLink locale={locale} />
             <LocaleSwitcher locale={locale} />
             <Link href={bookHref} className="btn btn-primary py-2.5 px-6 text-xs">
               {nav.book}
@@ -129,6 +131,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
             <Link href={bookHref} onClick={() => setMenuOpen(false)} className="btn btn-primary flex-1 justify-center">
               {nav.book}
             </Link>
+            <SavedLink locale={locale} />
             <LocaleSwitcher locale={locale} />
           </div>
         </div>

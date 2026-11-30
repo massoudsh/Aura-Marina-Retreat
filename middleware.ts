@@ -15,6 +15,7 @@ export default createMiddleware({
     '/about':                    { en: '/about',          es: '/nosotros',     fa: '/درباره-ما' },
     '/book':                     { en: '/book',           es: '/reservar',     fa: '/رزرو' },
     '/book/confirmation':        { en: '/book/confirmation', es: '/reservar/confirmacion', fa: '/رزرو/تأیید' },
+    '/saved':                    { en: '/saved',          es: '/guardados',    fa: '/ذخیره-شده' },
   },
 });
 

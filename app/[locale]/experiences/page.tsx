@@ -2,6 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Hero from '@/components/sections/Hero';
 import BookingBanner from '@/components/sections/BookingBanner';
+import AvailabilityCalendar from '@/components/sections/AvailabilityCalendar';
+import CancellationPolicy from '@/components/sections/CancellationPolicy';
+import PaymentPlan from '@/components/sections/PaymentPlan';
+import SaveButton from '@/components/ui/SaveButton';
+import { getUpcomingSessions } from '@/src/lib/availability';
 import { experiencesContent } from '@/src/pages/experiences.content';
 import { homeContent } from '@/src/pages/home.content';
 import { siteImages } from '@/src/lib/images';
@@ -34,6 +39,8 @@ export default function ExperiencesPage({ params: { locale } }: { params: { loca
   const timeline  = experiencesContent.timeline[locale];
   const addOns    = experiencesContent.addOns[locale];
   const banner    = homeContent.bookingBanner[locale];
+  const bookHref  = t(locale, { en: '/en/book', es: '/es/reservar', fa: '/fa/رزرو' });
+  const sessions  = getUpcomingSessions();
 
   return (
     <>
@@ -72,6 +79,10 @@ export default function ExperiencesPage({ params: { locale } }: { params: { loca
           </div>
         </div>
       </section>
+
+      <AvailabilityCalendar sessions={sessions} locale={locale} bookHref={bookHref} />
+
+      <CancellationPolicy locale={locale} />
 
       {/* What's Included */}
       <section className="section-padding bg-linen">
@@ -114,6 +125,8 @@ export default function ExperiencesPage({ params: { locale } }: { params: { loca
         </div>
       </section>
 
+      <PaymentPlan priceEur={395} locale={locale} bookHref={bookHref} />
+
       {/* Add-On Experiences */}
       <section className="section-padding bg-soul">
         <div className="container-site max-w-4xl mx-auto">
@@ -137,9 +150,12 @@ export default function ExperiencesPage({ params: { locale } }: { params: { loca
                   <div className="p-8">
                     <h3 className="font-display text-2xl text-linen font-light mb-3">{item.title}</h3>
                     <p className="font-body text-body-lg text-linen/70 leading-relaxed mb-6">{item.body}</p>
-                    <div className="flex items-center justify-between border-t border-gold/20 pt-4">
-                      <span className="font-body text-caption text-sage uppercase tracking-widest">{item.duration}</span>
-                      <span className="font-body text-gold font-medium">{item.price}</span>
+                    <div className="flex items-center justify-between gap-4 border-t border-gold/20 pt-4">
+                      <div className="flex flex-col gap-1">
+                        <span className="font-body text-caption text-sage uppercase tracking-widest">{item.duration}</span>
+                        <span className="font-body text-gold font-medium">{item.price}</span>
+                      </div>
+                      <SaveButton id={i === 0 ? 'garden-walk' : 'yacht-charter'} locale={locale} tone="ghost" />
                     </div>
                   </div>
                 </div>
