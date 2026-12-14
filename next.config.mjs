@@ -2,6 +2,22 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./lib/i18n.ts');
 
+// Keep pre-pivot links usable without advertising the old coastal packages.
+const legacyPaths = {
+  en: ['journey', 'experiences', 'dining', 'winery', 'about', 'saved', 'book/confirmation'],
+  es: ['viaje', 'experiencias', 'cocina', 'bodega', 'nosotros', 'guardados', 'reservar/confirmacion'],
+  fa: ['سفر', 'تجربه‌ها', 'غذا', 'شراب‌سازی', 'درباره-ما', 'ذخیره-شده', 'رزرو/تأیید'],
+};
+const farmRedirects = Object.entries(legacyPaths).flatMap(([locale, paths]) => {
+  const anchors = ['#farm-day', '#farm-day', '#farm-day', '#farm-plan'];
+  const canonicalPaths = legacyPaths.en;
+  return paths.flatMap((path, index) => [...new Set([path, canonicalPaths[index]])].map((alias) => ({
+    source: encodeURI(`/${locale}/${alias}`),
+    destination: `/${locale}${anchors[index] ?? ''}`,
+    permanent: false,
+  })));
+});
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Self-contained server bundle for the Docker runtime stage.
@@ -21,6 +37,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/', destination: '/en', permanent: false },
+      ...farmRedirects,
     ];
   },
 };

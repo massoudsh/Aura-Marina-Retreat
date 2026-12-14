@@ -1,82 +1,22 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { ui } from '@/src/components/ui.copy';
-import { t } from '@/lib/utils';
-import { LOCALES, type Locale } from '@/types';
-
-const FOOTER_ROUTES: Record<string, Record<Locale, string>> = {
-  experiences: { en: '/en/experiences', es: '/es/experiencias', fa: '/fa/تجربه‌ها' },
-  dining:      { en: '/en/dining',      es: '/es/cocina',       fa: '/fa/غذا' },
-  winery:      { en: '/en/winery',      es: '/es/bodega',       fa: '/fa/شراب‌سازی' },
-  about:       { en: '/en/about',       es: '/es/nosotros',     fa: '/fa/درباره-ما' },
-  book:        { en: '/en/book',        es: '/es/reservar',     fa: '/fa/رزرو' },
-};
+import { farmCopy, farmLinks } from '@/src/pages/farm.content';
+import type { Locale } from '@/types';
 
 export default function Footer({ locale }: { locale: Locale }) {
-  const f = ui.footer[locale];
-  const cols = [
-    { title: t(locale, { en: 'Experience', es: 'Experiencia', fa: 'تجربه' }), items: f.columns.experiences, hrefs: ['experiences','dining','winery','retreats'] },
-    { title: t(locale, { en: 'Company', es: 'Empresa', fa: 'شرکت' }),         items: f.columns.company,     hrefs: ['about','#press','book?type=gift','#sustainability'] },
-    { title: t(locale, { en: 'Contact', es: 'Contacto', fa: 'تماس' }),        items: f.columns.contact,     hrefs: ['book','#whatsapp','#privacy','#terms'] },
-  ];
-
+  const { home, book } = farmLinks[locale];
   return (
-    <footer className="bg-soul text-linen">
-      <div className="container-site py-20">
-        <div className="grid lg:grid-cols-4 gap-12 pb-16 border-b border-linen/10">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <Image src="/flowhaven-mark.svg" alt="" width={36} height={36} className="rounded-full" />
-              <p className="font-display text-2xl font-light text-linen">Heaven Flow</p>
-            </div>
-            <p className="font-body text-caption text-sage leading-relaxed mb-6 max-w-xs">{f.brand}</p>
-            <p className="font-body text-caption text-gold">{f.socialProof}</p>
-          </div>
-
-          {/* Nav columns */}
-          {cols.map((col) => (
-            <div key={col.title}>
-              <p className="section-label mb-6">{col.title}</p>
-              <ul className="space-y-3">
-                {col.items.map((item: string, i: number) => (
-                  <li key={item}>
-                    <Link
-                      href={FOOTER_ROUTES[col.hrefs[i]]?.[locale] ?? `/${locale}/${col.hrefs[i]}`}
-                      className="font-body text-caption text-sage hover:text-linen transition-colors duration-150"
-                    >
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+    <footer className="border-t border-soul/10 bg-[#eeebdf]">
+      <div className="container-site flex flex-wrap items-center justify-between gap-6 py-10">
+        <div>
+          <Link href={home} className="font-display text-2xl">Heaven Flow</Link>
+          <p className="mt-2 text-sm text-soul/80">{farmCopy.status[locale]}</p>
         </div>
-
-        {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <p className="font-display text-sm italic text-sage">{f.tagline}</p>
-            <p className="font-body text-caption text-sage/60 mt-1">{f.copyright}</p>
-          </div>
-          <div className="flex items-center gap-6">
-            <Link href={f.links.privacy} className="font-body text-caption text-sage hover:text-linen transition-colors duration-150">
-              {f.links.privacy}
-            </Link>
-            {LOCALES.map((code) => (
-              <Link
-                key={code}
-                href={`/${code}`}
-                hrefLang={code}
-                aria-current={code === locale ? 'true' : undefined}
-                className={`font-body text-caption uppercase tracking-widest transition-colors duration-150 ${code === locale ? 'text-gold' : 'text-sage hover:text-linen'}`}
-              >
-                {code.toUpperCase()}
-              </Link>
-            ))}
-          </div>
-        </div>
+        <ul className="flex flex-wrap gap-x-6">
+          <li><Link href={`${home}#farm-plan`} className="inline-flex min-h-11 items-center underline">{farmCopy.plan[locale]}</Link></li>
+          <li><Link href={`${home}#farm-day`} className="inline-flex min-h-11 items-center underline">{farmCopy.day[locale]}</Link></li>
+          <li><Link href={`${home}#farm-phases`} className="inline-flex min-h-11 items-center underline">{farmCopy.phases[locale]}</Link></li>
+          <li><Link href={book} className="inline-flex min-h-11 items-center underline">{farmCopy.enquiry[locale]}</Link></li>
+        </ul>
       </div>
     </footer>
   );
