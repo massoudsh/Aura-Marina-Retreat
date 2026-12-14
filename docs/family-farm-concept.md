@@ -1,21 +1,25 @@
 # Heaven Flow family farm retreat — concept brief
 
-**Approx. 5,000 m² (0.5 ha).** Keep the family farm productive and private, and open a small part of it for day visits built around the seasons. Grow fruit, vegetables and eggs first; treat fish as a feasibility decision, not a feature the retreat depends on. No lodging or pool is planned for the first phase.
+**Approx. 5,000 m² (0.5 ha).** Keep the family farm productive and private, and open a small part of it for day visits built around the seasons. Grow fruit, vegetables and eggs first; treat fish as a feasibility decision, not a feature the retreat depends on. No lodging is planned. The pool and fire courtyard are proposed amenities, not first-phase commitments.
 
 ## Proposed land budget
 
 | Zone | Area | What belongs there |
 | --- | ---: | --- |
-| Family orchard | 1,650 m² | Site-adapted fruit trees, drip lines and pollinator strips |
-| Kitchen garden | 750 m² | Rotating beds, herbs, nursery and harvest access |
-| Laying hens | 450 m² | Secure coop, outdoor rotation, staff-only access and handwashing |
-| Freshwater fish pilot reserve | 400 m² | Fenced pilot and equipment if viable; planted buffer if not |
-| Retreat pavilion and farm table | 650 m² | Shared table, sheltered movement space, kitchen, accessible toilets and arrival area |
-| Water, compost and service | 550 m² | Storage, tools, controlled composting, service access and utilities |
-| Paths and habitat buffers | 550 m² | Guest loop, shade, native habitat and screening from private and working areas |
+| Family orchard | 1,400 m² | Site-adapted fruit trees, drip lines and pollinator strips |
+| Kitchen garden | 650 m² | Rotating beds, herbs, nursery and harvest access |
+| Laying hens | 400 m² | Secure coop, outdoor rotation, staff-only access and handwashing |
+| Freshwater fish pilot reserve | 350 m² | Fenced pilot and equipment if viable; planted buffer if not |
+| Retreat pavilion and farm table | 600 m² | Shared table, sheltered movement space, kitchen, accessible toilets and arrival area |
+| Water, compost and service | 450 m² | Storage, tools, controlled composting, service access and utilities |
+| Perimeter running loop and habitat | 650 m² | Continuous running and walking loop, shade, native habitat and screening from private and working areas |
+| Swimming pool and deck | 300 m² | Fenced guest swimming area, separate from the fish system |
+| Central fire courtyard | 200 m² | Circular gathering area with stone seating and a contained fire feature |
 | **Total** | **5,000 m²** | Allocations are for zones, not building footprints |
 
 ## How the spaces fit together
+
+- **Isometric concept:** the homepage map uses the approved farm rendering with numbered labels. The perimeter route circles the farm; the fire courtyard anchors the middle, while the swimming pool sits by the guest pavilion, away from the fish pilot. Verify track alignment, drainage and safe gate crossings on a survey. Confirm pool water demand, barriers and accessibility, and confirm local fire requirements and seasonal restrictions before committing to either amenity.
 
 - **Guest route:** entrance → welcome and handwashing → orchard and kitchen garden loop → shared table and pavilion. Put the entry by existing road access if possible; plan drop-off or parking, level changes, emergency access and accessible toilets before opening.
 - **Working route:** service gate or separated delivery route → utilities, poultry and designated produce receiving area. Keep vehicles, manure, fish equipment and poultry outside the visitor loop and separate from food preparation. Respect the family’s home and existing uses; don't assume all of the site is available to guests.

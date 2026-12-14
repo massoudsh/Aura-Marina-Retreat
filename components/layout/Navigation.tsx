@@ -11,6 +11,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
   const pathname = usePathname() ?? '';
   const onEnquiry = pathname === book || pathname === encodeURI(book);
   const sections = [
+    { id: 'farm-map', label: locale === 'fa' ? 'نقشهٔ سه‌بعدی' : locale === 'es' ? 'Mapa 3D' : '3D map' },
     { id: 'farm-plan', label: farmCopy.plan[locale] },
     { id: 'farm-day', label: farmCopy.day[locale] },
     { id: 'farm-phases', label: farmCopy.phases[locale] },
