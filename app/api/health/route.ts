@@ -5,8 +5,8 @@ export const runtime = 'nodejs';
 
 /**
  * Container liveness probe. Deliberately dependency-free: it must stay up even
- * when Supabase or Resend are unreachable so orchestrators restart only on real
- * process failure.
+ * when Resend is unreachable so orchestrators restart only on real process
+ * failure.
  */
 export async function GET() {
   return NextResponse.json(
