@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import FarmMap from '@/components/sections/FarmMap';
 import FarmPlan from '@/components/sections/FarmPlan';
 import FarmSequence from '@/components/sections/FarmSequence';
 import { farmCopy, farmDay, farmLinks, farmPhases } from '@/src/pages/farm.content';
@@ -25,7 +26,7 @@ export default function HomePage({ params: { locale } }: { params: { locale: Loc
             <p className="section-label mb-5 text-soul/80">{farmCopy.label[locale]}</p>
             <h1 className="mb-6 max-w-none font-display text-display-xl font-light">{farmCopy.title[locale]}</h1>
             <p className="mb-6 max-w-xl text-body-lg leading-relaxed text-soul/80">{farmCopy.intro[locale]}</p>
-            <a href="#farm-plan" className="btn btn-primary min-h-11">{farmCopy.plan[locale]}</a>
+            <a href="#farm-map" className="btn btn-primary min-h-11">{locale === 'fa' ? 'دیدن نقشهٔ سه‌بعدی' : locale === 'es' ? 'Ver mapa 3D' : 'View the 3D map'}</a>
             <p className="mt-4 text-sm font-medium text-soul/75">{farmCopy.status[locale]}</p>
           </div>
           <figure>
@@ -36,6 +37,7 @@ export default function HomePage({ params: { locale } }: { params: { locale: Loc
           </figure>
         </div>
       </section>
+      <FarmMap locale={locale} />
       <FarmPlan locale={locale} />
       <FarmSequence id="farm-day" title={farmCopy.day[locale]} items={localize(farmDay)} />
       <FarmSequence id="farm-phases" title={farmCopy.phases[locale]} items={localize(farmPhases)} dark />
