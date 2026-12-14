@@ -105,6 +105,12 @@ describe('buildEnquiryEmail', () => {
 });
 
 describe('buildAckEmail', () => {
+  it('acknowledges a farm enquiry without reserving or requiring a date', () => {
+    const enquiry = bookingSchema.parse({ ...valid, date: '', groupSize: '', experience: 'Family farm retreat', locale: 'en' });
+    expect(buildEnquiryEmail(enquiry).subject).toBe('New enquiry: Family farm retreat');
+    expect(buildAckEmail(enquiry).text).toContain('it does not reserve a date');
+  });
+
   it('answers in the guest language', () => {
     const english = buildAckEmail(bookingSchema.parse({ ...valid, locale: 'en' }));
     const spanish = buildAckEmail(bookingSchema.parse({ ...valid, locale: 'es' }));

@@ -30,7 +30,7 @@ const OPTIONAL = '—';
 
 /** Enquiry notification sent to the Heaven Flow team. */
 export function buildEnquiryEmail(data: BookingPayload): EmailMessage {
-  const subject = `New enquiry: ${data.experience} — ${data.date}`;
+  const subject = `New enquiry: ${data.experience}${data.date ? ` — ${data.date}` : ''}`;
   const lines = [
     `Name:        ${data.name}`,
     `Email:       ${data.email}`,
@@ -56,9 +56,9 @@ export function buildAckEmail(data: BookingPayload): EmailMessage {
   }[data.locale];
 
   const text = {
-    en: `Dear ${data.name},\n\nThank you for reaching out about ${data.experience} on ${data.date}. Someone from the Heaven Flow team will be in touch within 24 hours.\n\n— The Heaven Flow Team`,
-    es: `Estimado/a ${data.name},\n\nGracias por contactarnos sobre ${data.experience} el ${data.date}. Alguien del equipo se pondrá en contacto contigo en 24 horas.\n\n— El Equipo de Heaven Flow`,
-    fa: `${data.name} عزیز،\n\nاز اینکه دربارهٔ ${data.experience} در ${data.date} با ما تماس گرفتید سپاسگزاریم. یکی از اعضای تیم هیون فلو ظرف ۲۴ ساعت با شما تماس می‌گیرد.\n\n— تیم هیون فلو`,
+    en: `Dear ${data.name},\n\nThank you for reaching out about ${data.experience}${data.date ? ` on ${data.date}` : ''}. We’ve received your enquiry; it does not reserve a date.\n\n— The Heaven Flow Team`,
+    es: `Estimado/a ${data.name},\n\nGracias por contactarnos sobre ${data.experience}${data.date ? ` el ${data.date}` : ''}. Hemos recibido tu consulta; no se ha reservado ninguna fecha.\n\n— El Equipo de Heaven Flow`,
+    fa: `${data.name} عزیز،\n\nاز اینکه دربارهٔ ${data.experience}${data.date ? ` در تاریخ ${data.date}` : ''} با ما تماس گرفتید سپاسگزاریم. پرس‌وجوی شما دریافت شد؛ هیچ تاریخی رزرو نشده است.\n\n— تیم هیون فلو`,
   }[data.locale];
 
   return { subject, text };
