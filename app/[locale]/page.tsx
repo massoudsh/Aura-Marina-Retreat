@@ -20,21 +20,17 @@ export default function HomePage({ params: { locale } }: { params: { locale: Loc
 
   return (
     <>
-      <section className="bg-linen pb-12 pt-28 sm:pt-32 lg:pb-20">
-        <div className="container-site grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          <div>
-            <p className="section-label mb-5 text-soul/80">{farmCopy.label[locale]}</p>
-            <h1 className="mb-6 max-w-none font-display text-display-xl font-light">{farmCopy.title[locale]}</h1>
-            <p className="mb-6 max-w-xl text-body-lg leading-relaxed text-soul/80">{farmCopy.intro[locale]}</p>
-            <a href="#farm-map" className="btn btn-primary min-h-11">{locale === 'fa' ? 'دیدن نقشهٔ سه‌بعدی' : locale === 'es' ? 'Ver mapa 3D' : 'View the 3D map'}</a>
-            <p className="mt-4 text-sm font-medium text-soul/75">{farmCopy.status[locale]}</p>
+      <section className="relative isolate flex min-h-[min(48rem,100svh)] flex-col justify-end overflow-hidden bg-soul pb-10 pt-56 text-linen sm:pt-72 lg:pb-14 lg:pt-40">
+        <Image src="/assets/images/family-farm-hero.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[62%_center] sm:object-center" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-soul via-soul/70 to-transparent" />
+        <div className="container-site w-full">
+          <div className="max-w-xl rounded-xl bg-soul/80 p-6 sm:p-8">
+            <p className="section-label mb-4 text-gold">{farmCopy.label[locale]}</p>
+            <h1 className="mb-5 max-w-none font-display text-[clamp(2.5rem,6vw,4rem)] font-light leading-tight text-linen">{farmCopy.title[locale]}</h1>
+            <p className="mb-6 text-body-lg leading-relaxed text-linen/90">{farmCopy.intro[locale]}</p>
+            <a href="#farm-map" className="btn btn-primary min-h-11 hover:text-linen">{locale === 'fa' ? 'دیدن نقشهٔ سه‌بعدی' : locale === 'es' ? 'Ver mapa 3D' : 'View the 3D map'}</a>
+            <p className="mt-4 text-sm font-medium text-linen/90">{farmCopy.status[locale]}</p>
           </div>
-          <figure>
-            <div className="relative aspect-[6/5] overflow-hidden rounded-xl bg-soul/10">
-              <Image src="/assets/images/farm-garden-inspiration.webp" alt="" fill priority sizes="(min-width: 1024px) 48vw, 95vw" className="object-cover" />
-            </div>
-            <figcaption className="mt-2 text-sm text-soul/75">{farmCopy.imageNote[locale]}</figcaption>
-          </figure>
         </div>
       </section>
       <FarmMap locale={locale} />
