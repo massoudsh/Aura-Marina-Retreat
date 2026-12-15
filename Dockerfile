@@ -31,15 +31,9 @@ COPY . .
 # must be present here as well as at runtime. Pass real values with
 # `--build-arg` (or compose `build.args`) for each deployed environment.
 ARG NEXT_PUBLIC_SITE_URL=https://flowhaven.co
-ARG NEXT_PUBLIC_SUPABASE_URL=https://placeholder.supabase.co
-ARG NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder-anon-key
-ARG SUPABASE_SERVICE_ROLE_KEY=placeholder-service-role-key
 ARG NEXT_PUBLIC_EUR_TOMAN_RATE=0
 
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
-    NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL \
-    NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY \
-    SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY \
     NEXT_PUBLIC_EUR_TOMAN_RATE=$NEXT_PUBLIC_EUR_TOMAN_RATE
 
 RUN npm run build

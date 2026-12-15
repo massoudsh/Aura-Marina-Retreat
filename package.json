@@ -17,8 +17,6 @@
     "@hookform/resolvers": "^3.9.0",
     "@stripe/react-stripe-js": "^2.7.3",
     "@stripe/stripe-js": "^4.1.0",
-    "@supabase/ssr": "^0.4.0",
-    "@supabase/supabase-js": "^2.44.4",
     "bcryptjs": "^2.4.3",
     "clsx": "^2.1.1",
     "critters": "^0.0.23",

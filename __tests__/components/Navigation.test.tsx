@@ -1,110 +1,35 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import { usePathname } from 'next/navigation';
 import Navigation from '@/components/layout/Navigation';
 
-jest.mock('next/navigation', () => ({
-  usePathname: () => '/en',
-}));
+jest.mock('next/navigation', () => ({ usePathname: jest.fn() }));
+const mockPathname = jest.mocked(usePathname);
 
-jest.mock('next/link', () => ({
-  __esModule: true,
-  default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
-    <a href={href} {...props}>{children}</a>
-  ),
-}));
-
-describe('Navigation — EN locale', () => {
-  beforeEach(() => render(<Navigation locale="en" />));
-
-  it('renders brand logo', () => {
-    expect(screen.getAllByText('Heaven Flow')[0]).toBeInTheDocument();
-  });
-
-  it('renders Experience nav link', () => {
-    expect(screen.getAllByText('The Experience').length).toBeGreaterThan(0);
-  });
-
-  it('renders Dining nav link', () => {
-    expect(screen.getAllByText('Dining').length).toBeGreaterThan(0);
-  });
-
-  it('renders Winery nav link', () => {
-    expect(screen.getAllByText('The Winery').length).toBeGreaterThan(0);
-  });
-
-  it('renders About nav link', () => {
-    expect(screen.getAllByText('Our Story').length).toBeGreaterThan(0);
-  });
-
-  it('renders language toggle to ES', () => {
-    expect(screen.getAllByText('ES').length).toBeGreaterThan(0);
-  });
-
-  it('renders Book Now CTA linking to /en/book', () => {
-    const bookLinks = screen.getAllByRole('link').filter(l => l.getAttribute('href') === '/en/book');
-    expect(bookLinks.length).toBeGreaterThan(0);
-  });
-
-  it('logo links to /en', () => {
-    const logoLinks = screen.getAllByRole('link').filter(l => l.getAttribute('href') === '/en');
-    expect(logoLinks.length).toBeGreaterThan(0);
-  });
+beforeEach(() => {
+  mockPathname.mockReturnValue('/en');
 });
 
-describe('Navigation — ES locale', () => {
-  it('renders Spanish nav links', () => {
-    render(<Navigation locale="es" />);
-    expect(screen.getAllByText('La Experiencia').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Cocina').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('La Bodega').length).toBeGreaterThan(0);
-  });
-
-  it('shows EN toggle when on ES', () => {
-    render(<Navigation locale="es" />);
-    expect(screen.getAllByText('EN').length).toBeGreaterThan(0);
-  });
-
-  it('Book CTA links to the localized Spanish booking route', () => {
-    render(<Navigation locale="es" />);
-    const bookLinks = screen.getAllByRole('link').filter(l => l.getAttribute('href') === '/es/reservar');
-    expect(bookLinks.length).toBeGreaterThan(0);
-  });
+it('points the English navigation at the farm sections and enquiry', () => {
+  render(<Navigation locale="en" />);
+  expect(screen.getByRole('link', { name: 'Heaven Flow' })).toHaveAttribute('href', '/en');
+  expect(screen.getByRole('link', { name: 'The farm plan' })).toHaveAttribute('href', '/en#farm-plan');
+  expect(screen.getByRole('link', { name: 'A day on the farm' })).toHaveAttribute('href', '/en#farm-day');
+  expect(screen.getByRole('link', { name: 'How we’ll start' })).toHaveAttribute('href', '/en#farm-phases');
+  expect(screen.getByRole('link', { name: 'Ask about the farm' })).toHaveAttribute('href', '/en/book');
 });
 
-describe('Navigation — FA locale', () => {
-  it('renders Persian nav links', () => {
-    render(<Navigation locale="fa" />);
-    expect(screen.getAllByText('تجربه').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('غذا').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('شراب‌سازی').length).toBeGreaterThan(0);
-  });
-
-  it('Book CTA links to the localized Persian booking route', () => {
-    render(<Navigation locale="fa" />);
-    const bookLinks = screen.getAllByRole('link').filter(l => l.getAttribute('href') === '/fa/رزرو');
-    expect(bookLinks.length).toBeGreaterThan(0);
-  });
-
-  it('offers all three locale switches', () => {
-    render(<Navigation locale="fa" />);
-    const hrefs = screen.getAllByRole('link').map(l => l.getAttribute('href'));
-    expect(hrefs).toEqual(expect.arrayContaining(['/en', '/es', '/fa']));
-  });
+it('uses localized Spanish and Persian enquiry URLs', () => {
+  const { rerender } = render(<Navigation locale="es" />);
+  expect(screen.getByRole('link', { name: 'Consulta sobre la granja' })).toHaveAttribute('href', '/es/reservar');
+  rerender(<Navigation locale="fa" />);
+  expect(decodeURI(screen.getByRole('link', { name: 'پرس‌وجو دربارهٔ مزرعه' }).getAttribute('href')!)).toBe('/fa/رزرو');
+  expect(screen.getByRole('link', { name: 'FA' })).toHaveAttribute('aria-current', 'true');
 });
 
-describe('Navigation — mobile menu', () => {
-  it('opens mobile menu on burger click', () => {
-    render(<Navigation locale="en" />);
-    const burger = screen.getByRole('button', { name: /open navigation menu/i });
-    fireEvent.click(burger);
-    // After opening, close button should appear
-    expect(screen.getByRole('button', { name: /close navigation menu/i })).toBeInTheDocument();
-  });
-
-  it('closes mobile menu on close click', () => {
-    render(<Navigation locale="en" />);
-    fireEvent.click(screen.getByRole('button', { name: /open navigation menu/i }));
-    fireEvent.click(screen.getByRole('button', { name: /close navigation menu/i }));
-    // Close button should be gone
-    expect(screen.queryByRole('button', { name: /close navigation menu/i })).not.toBeInTheDocument();
-  });
+it('keeps locale switches on the enquiry form', () => {
+  mockPathname.mockReturnValue(encodeURI('/fa/رزرو'));
+  render(<Navigation locale="fa" />);
+  expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/en/book');
+  expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('href', '/es/reservar');
+  expect(screen.queryByRole('link', { name: 'پرس‌وجو دربارهٔ مزرعه' })).not.toBeInTheDocument();
 });

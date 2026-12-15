@@ -123,7 +123,11 @@ Do NOT route private enquiries through the self-serve flow — the experience mu
 - Send custom emails to individual bookings
 - Edit availability in real time
 
-**Recommended backend:** Supabase (simple) or a booking SaaS like Checkfront / FareHarbor if timeline is tight.
+**Current implementation:** bookings are delivered by email through Resend
+(`POST /api/bookings`). There is no database and no admin listing endpoint, so
+the dashboard requirements above are not yet built. If you later need
+persistence, add a store behind the same route — or adopt a booking SaaS such as
+Checkfront / FareHarbor.
 
 > **Note:** If using a third-party booking SaaS (Checkfront, FareHarbor, Rezdy),
 > embed via iframe with CSS overrides to match brand. Never use their default UI exposed.

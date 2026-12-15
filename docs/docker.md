@@ -20,20 +20,15 @@ link against glibc without extra compatibility packages.
 ```bash
 docker build \
   --build-arg NEXT_PUBLIC_SITE_URL=https://example.com \
-  --build-arg NEXT_PUBLIC_SUPABASE_URL=https://project.supabase.co \
-  --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ... \
-  --build-arg SUPABASE_SERVICE_ROLE_KEY=eyJ... \
   --build-arg NEXT_PUBLIC_EUR_TOMAN_RATE=0 \
   -t heaven-flow:latest .
 ```
 
 `NEXT_PUBLIC_*` values are inlined into the client bundle during `next build`.
 Changing them requires rebuilding the image — restarting the container alone is
-not enough. `lib/supabase.ts` also constructs its Supabase clients at module
-load, so `NEXT_PUBLIC_SUPABASE_URL` must be present at build time or the build
-fails.
+not enough.
 
-Server-only secrets (`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`,
+Server-only secrets (`RESEND_API_KEY`, `EMAIL_FROM`, `BOOKING_INBOX`,
 `NEXTAUTH_SECRET`, Stripe keys) are read at runtime and can be supplied then.
 
 ## Run
@@ -54,8 +49,7 @@ public build arguments from your shell environment.
 ## Health check
 
 `GET /api/health` returns `{"status":"ok","uptime":<seconds>}` and performs no
-database or email calls, so a Supabase or Resend outage never marks the
-container unhealthy. The image and Compose file both probe it every 30 seconds.
+network calls, so a Resend outage never marks the container unhealthy. The image and Compose file both probe it every 30 seconds.
 
 ## Publish to a registry
 
@@ -72,11 +66,9 @@ Docker host or CI runner rather than inside the development sandbox.
 | Variable                      | Needed at | Notes                                      |
 | ----------------------------- | --------- | ------------------------------------------ |
 | `NEXT_PUBLIC_SITE_URL`        | build     | Canonical URLs, sitemap, metadata base      |
-| `NEXT_PUBLIC_SUPABASE_URL`    | build     | Supabase clients are created at import time |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | build   | Browser client                              |
 | `NEXT_PUBLIC_EUR_TOMAN_RATE`  | build     | `0` hides the toman estimate                |
-| `SUPABASE_SERVICE_ROLE_KEY`   | runtime   | Booking inserts and the protected GET route |
-| `RESEND_API_KEY`              | runtime   | Optional booking acknowledgement email      |
-| `EMAIL_FROM`                  | runtime   | Sender address for Resend                   |
+| `RESEND_API_KEY`              | runtime   | Required: delivers booking enquiries        |
+| `EMAIL_FROM`                  | runtime   | Verified Resend sender address              |
+| `BOOKING_INBOX`               | runtime   | Enquiry recipient; falls back to `ADMIN_EMAIL` then `EMAIL_FROM` |
 | `NEXTAUTH_SECRET`, `NEXTAUTH_URL` | runtime | Admin session signing                    |
 | `PORT`                        | runtime   | Defaults to `3004` inside the image         |

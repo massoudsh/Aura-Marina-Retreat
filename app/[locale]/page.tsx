@@ -1,84 +1,49 @@
 import type { Metadata } from 'next';
-import Hero from '@/components/sections/Hero';
-import ValueProps from '@/components/sections/ValueProps';
-import MarketReadyFeatures from '@/components/sections/MarketReadyFeatures';
-import PackageTeaser from '@/components/sections/PackageTeaser';
-import BookingBanner from '@/components/sections/BookingBanner';
-import ReviewHighlights from '@/components/sections/ReviewHighlights';
-import Gallery from '@/components/sections/Gallery';
-import FAQSection from '@/components/sections/FAQSection';
-import { FadeIn } from '@/components/ui/FadeIn';
-import { homeContent } from '@/src/pages/home.content';
-import { siteImages } from '@/src/lib/images';
+import Image from 'next/image';
+import Link from 'next/link';
+import FarmMap from '@/components/sections/FarmMap';
+import FarmPlan from '@/components/sections/FarmPlan';
+import FarmSequence from '@/components/sections/FarmSequence';
+import { farmCopy, farmDay, farmLinks, farmPhases } from '@/src/pages/farm.content';
 import type { Locale } from '@/types';
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Promise<Metadata> {
-  const content = homeContent.hero[locale];
+export function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Metadata {
   return {
-    title: 'Heaven Flow Málaga | Wine, Yoga & Coastal Cuisine',
-    description: content.h2,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { en: '/en', es: '/es', fa: '/fa' },
-    },
+    title: { absolute: farmCopy.label[locale] },
+    description: farmCopy.intro[locale],
+    alternates: { canonical: farmLinks[locale].home, languages: { en: '/en', es: '/es', fa: '/fa' } },
   };
 }
 
-export default async function HomePage({ params: { locale } }: { params: { locale: Locale } }) {
-  const hero    = homeContent.hero[locale];
-  const pillars = homeContent.valueProp[locale];
-  const pkg     = homeContent.packageTeaser[locale];
-  const banner  = homeContent.bookingBanner[locale];
+export default function HomePage({ params: { locale } }: { params: { locale: Locale } }) {
+  const localize = (items: typeof farmDay) => items.map(({ title, detail }) => ({ title: title[locale], detail: detail[locale] }));
 
   return (
     <>
-      <Hero
-        label="Heaven Flow"
-        h1={hero.h1}
-        h2={hero.h2}
-        cta={{ text: hero.cta, href: hero.ctaHref }}
-        imageSrc={siteImages.retreatCoupleYacht}
-        imageAlt="A couple moving from the garden to the sea at golden hour — Heaven Flow experience"
-        fullscreen
-      />
-
-      <FadeIn>
-        <MarketReadyFeatures locale={locale} />
-      </FadeIn>
-
-      <FadeIn>
-        <ValueProps pillars={pillars} locale={locale} />
-      </FadeIn>
-
-      <FadeIn delay={0.1}>
-        <PackageTeaser
-          label={pkg.label}
-          title={pkg.title}
-          description={pkg.description}
-          priceFrom={pkg.priceFrom}
-          priceEur={395}
-          cta={{ text: pkg.cta, href: pkg.ctaHref }}
-          imageSrc={siteImages.dayJourney}
-          locale={locale}
-          saveId="sunset-harmony"
-        />
-      </FadeIn>
-
-      <Gallery locale={locale} />
-
-      <FadeIn>
-        <ReviewHighlights locale={locale} />
-      </FadeIn>
-
-      <FAQSection locale={locale} />
-
-      <BookingBanner
-        headline={banner.headline}
-        sub={banner.sub}
-        cta={{ text: banner.cta, href: banner.ctaHref }}
-        note={banner.note}
-        imageSrc={siteImages.homeCoast}
-      />
+      <section className="relative isolate flex min-h-[min(48rem,100svh)] flex-col justify-end overflow-hidden bg-soul pb-10 pt-56 text-linen sm:pt-72 lg:pb-14 lg:pt-40">
+        <Image src="/assets/images/family-farm-hero.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[62%_center] sm:object-center" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-soul via-soul/70 to-transparent" />
+        <div className="container-site w-full">
+          <div className="max-w-xl rounded-xl bg-soul/80 p-6 sm:p-8">
+            <p className="section-label mb-4 text-gold">{farmCopy.label[locale]}</p>
+            <h1 className="mb-5 max-w-none font-display text-[clamp(2.5rem,6vw,4rem)] font-light leading-tight text-linen">{farmCopy.title[locale]}</h1>
+            <p className="mb-6 text-body-lg leading-relaxed text-linen/90">{farmCopy.intro[locale]}</p>
+            <a href="#farm-map" className="btn btn-primary min-h-11 hover:text-linen">{locale === 'fa' ? 'دیدن نقشهٔ سه‌بعدی' : locale === 'es' ? 'Ver mapa 3D' : 'View the 3D map'}</a>
+            <p className="mt-4 text-sm font-medium text-linen/90">{farmCopy.status[locale]}</p>
+          </div>
+        </div>
+      </section>
+      <FarmMap locale={locale} />
+      <FarmPlan locale={locale} />
+      <FarmSequence id="farm-day" title={farmCopy.day[locale]} items={localize(farmDay)} />
+      <FarmSequence id="farm-phases" title={farmCopy.phases[locale]} items={localize(farmPhases)} dark />
+      <section className="bg-linen py-16 text-center lg:py-24">
+        <div className="container-site">
+          <h2 className="mb-4 max-w-none font-display text-display-md font-light">{farmCopy.enquiry[locale]}</h2>
+          <p className="mx-auto mb-6 max-w-xl text-soul/80">{farmCopy.enquiryNote[locale]}</p>
+          <Link href={farmLinks[locale].book} className="btn btn-primary min-h-11">{farmCopy.enquiry[locale]}</Link>
+        </div>
+      </section>
     </>
   );
 }

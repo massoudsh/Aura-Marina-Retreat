@@ -28,15 +28,13 @@ const vazirmatn = Vazirmatn({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://flowhaven.co'),
   title: {
-    default: 'Heaven Flow Málaga | Peaceful Wine, Yoga & Coastal Cuisine',
-    template: '%s | Heaven Flow Málaga',
+    default: 'Heaven Flow | Family Farm Retreat',
+    template: '%s | Heaven Flow',
   },
   description:
-    'Where movement meets the vine — an immersive couples sanctuary in Málaga with restorative yoga, sommelier-led wine, and coastal dining.',
+    'A proposed day retreat on a half-hectare family farm, with a seasonal orchard, kitchen garden and a shared farm table.',
   openGraph: {
     type: 'website',
-    locale: 'en_GB',
-    alternateLocale: 'es_ES',
     siteName: 'Heaven Flow',
   },
 };
