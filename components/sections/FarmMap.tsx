@@ -47,6 +47,12 @@ export default function FarmMap({ locale }: { locale: Locale }) {
         <p className="mb-6 max-w-3xl text-soul/80">
           {t(locale, { en: 'Follow the running loop around the farm, gather at the central fire courtyard, or find the guest pool and the separate fish pilot.', es: 'Sigue el circuito perimetral, descubre el patio central con fogón y localiza la piscina y el piloto de acuicultura separado.', fa: 'مسیر دو را دور مزرعه دنبال کنید و حیاط مرکزی آتشدان، استخر مهمانان و بخش جداگانهٔ پرورش آزمایشی ماهی را پیدا کنید.' })}
         </p>
+        <p className="mb-6 max-w-3xl text-soul/80">
+          {t(locale, { en: 'The play garden — padel court, hedge maze and volleyball lawn — has its own concept rendering.', es: 'El jardín de juego —pista de pádel, laberinto de setos y voleibol— tiene su propia vista conceptual.', fa: 'باغ بازی — زمین پدل، هزارتو و زمین والیبال — تصویر مفهومی جداگانه‌ای دارد.' })}{' '}
+          <a href="#farm-play" className="underline">
+            {t(locale, { en: 'See the play garden', es: 'Ver el jardín de juego', fa: 'دیدن باغ بازی' })}
+          </a>
+        </p>
         <figure>
           <div className="relative aspect-video overflow-hidden rounded-xl border border-soul/15 bg-linen">
             <Image src={mapImage} alt={t(locale, { en: 'Isometric farm concept with a perimeter track, central circular courtyard and a separate pool and fish pond.', es: 'Vista isométrica con circuito perimetral, patio circular central, piscina y estanque separados.', fa: 'نمای سه‌بعدی مزرعه با مسیر پیرامونی، حیاط دایره‌ای مرکزی، استخر و حوض جداگانهٔ ماهی.' })} fill sizes="(min-width: 1280px) 1184px, 94vw" className="object-contain" />
