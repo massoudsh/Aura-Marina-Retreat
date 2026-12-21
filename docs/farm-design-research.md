@@ -58,7 +58,7 @@ The farm stays productive first (Italian model); the walled arrival court and lo
 | --- | --- |
 | Orchard 1,200 | Orchard sanctuary — pomegranate, fig, olive, citrus (1,200) |
 | Kitchen garden 550 | Four-quarter kitchen garden (700) |
-| Laying hens 350 | Hen orchard & egg station (300) |
+| Laying poultry 350 | Poultry orchard & egg station (300) |
 | Freshwater fish pilot 300 | removed — the pond is now part of the water court |
 | Retreat pavilion 550 | Farm-table pavilion & open kitchen (500) |
 | Water, compost & service 400 | Water court & rain garden (350) + Arrival court & welcome gate (300) |
@@ -88,8 +88,8 @@ The farm stays productive first (Italian model); the walled arrival court and lo
 
 ## 6. Imagery used on the site
 
-- Hero: dusk variant of the approved farm rendering (`outputs/assets/family-farm-3d-concept-b89bc31e.jpg` → `public/assets/images/family-farm-hero.webp`, 1920×1080).
+- Hero: the approved farm rendering with the central fire courtyard (`outputs/assets/family-farm-3d-concept-b89bc31e.jpg` → `public/assets/images/family-farm-hero.webp`, 1920×1080).
 - 3D map: golden-hour clean-background rendering (`outputs/assets/family-farm-clean-background-b3e7b043.jpg` → `public/assets/images/family-farm-3d-map.webp`, 2560×1440); the 13 markers were re-placed against this render.
 - Zone cards: simple 3:2 crops of the same clean-background render (`farm-zone-*.webp`, 900×600); the play-garden card is a crop of the supplied play-garden upload.
-- Play garden section: unchanged supplied rendering (`family-farm-play-garden.webp`).
+- Play garden section: unchanged supplied rendering (`family-farm-play-garden.webp`). Markers sit only on pictured features (padel, continuous maze, fire courtyard); the competition boulder and planned volleyball lawn are listed as concept additions not yet pictured.
 - No new AI image generation was available in this round; all assets are crops/resizes of the supplied renders and are labelled as illustrative concept images, not surveys.
