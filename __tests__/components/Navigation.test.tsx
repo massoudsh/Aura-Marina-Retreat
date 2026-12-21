@@ -16,6 +16,8 @@ it('points the English navigation at the farm sections and enquiry', () => {
   expect(screen.getByRole('link', { name: 'The farm plan' })).toHaveAttribute('href', '/en#farm-plan');
   expect(screen.getByRole('link', { name: 'A day on the farm' })).toHaveAttribute('href', '/en#farm-day');
   expect(screen.getByRole('link', { name: 'How we’ll start' })).toHaveAttribute('href', '/en#farm-phases');
+  expect(screen.getByRole('link', { name: 'Design study' })).toHaveAttribute('href', '/en#farm-design');
+  expect(screen.getByRole('link', { name: 'Access & needs' })).toHaveAttribute('href', '/en#farm-access');
   expect(screen.getByRole('link', { name: 'Ask about the farm' })).toHaveAttribute('href', '/en/book');
 });
 

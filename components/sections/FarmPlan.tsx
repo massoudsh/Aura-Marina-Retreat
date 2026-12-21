@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { farmArea, farmCopy, farmZones } from '@/src/pages/farm.content';
 import type { Locale } from '@/types';
 
@@ -21,16 +22,27 @@ export default function FarmPlan({ locale }: { locale: Locale }) {
         </div>
         <ol className="grid gap-px overflow-hidden rounded-xl border border-soul/15 bg-soul/15 sm:grid-cols-2 lg:grid-cols-3">
           {farmZones.map((zone, index) => (
-            <li key={zone.id} className="bg-linen p-6 last:sm:col-span-2 last:lg:col-span-3">
-              <div className="mb-4 flex items-center justify-between gap-2 text-sm">
-                <span aria-hidden="true" className="inline-flex items-center gap-2 font-medium tabular-nums">
-                  <span className={`h-3 w-3 rounded-full ${zone.color}`} />
-                  {number.format(index + 1)}
-                </span>
-                <bdi className="font-medium tabular-nums">{area(zone.area)}</bdi>
+            <li key={zone.id} className="flex flex-col bg-linen">
+              <div className="relative aspect-[3/2] bg-[#eeebdf]">
+                <Image
+                  src={zone.image}
+                  alt={zone.imageAlt[locale]}
+                  fill
+                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 94vw"
+                  className="object-cover"
+                />
               </div>
-              <h3 className="mb-2 font-display text-2xl max-w-none">{zone.title[locale]}</h3>
-              <p className="max-w-prose leading-relaxed text-soul/80">{zone.detail[locale]}</p>
+              <div className="flex flex-1 flex-col p-6">
+                <div className="mb-4 flex items-center justify-between gap-2 text-sm">
+                  <span aria-hidden="true" className="inline-flex items-center gap-2 font-medium tabular-nums">
+                    <span className={`h-3 w-3 rounded-full ${zone.color}`} />
+                    {number.format(index + 1)}
+                  </span>
+                  <bdi className="font-medium tabular-nums">{area(zone.area)}</bdi>
+                </div>
+                <h3 className="mb-2 font-display text-2xl max-w-none">{zone.title[locale]}</h3>
+                <p className="max-w-prose leading-relaxed text-soul/80">{zone.detail[locale]}</p>
+              </div>
             </li>
           ))}
         </ol>
