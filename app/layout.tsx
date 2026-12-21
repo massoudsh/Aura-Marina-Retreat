@@ -1,27 +1,39 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, DM_Sans, Vazirmatn } from 'next/font/google';
+import localFont from 'next/font/local';
 import '../src/styles/tokens.css';
 import './globals.css';
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400'],
-  style: ['normal', 'italic'],
+// Fonts are self-hosted from `app/fonts/` (the same woff2 files Google Fonts
+// serves) so production builds never depend on reaching fonts.googleapis.com.
+const cormorant = localFont({
+  src: [
+    { path: './fonts/cormorant-latin-normal.woff2', weight: '300 700', style: 'normal' },
+    { path: './fonts/cormorant-latin-italic.woff2', weight: '300 700', style: 'italic' },
+  ],
   variable: '--font-display',
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
 });
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const dmSans = localFont({
+  src: './fonts/dm-sans-latin.woff2',
+  weight: '100 1000',
   variable: '--font-body',
+  display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
+});
+
+const vazirmatnArabic = localFont({
+  src: './fonts/vazirmatn-arabic.woff2',
+  weight: '100 900',
+  variable: '--font-fa-arabic',
   display: 'swap',
 });
 
-const vazirmatn = Vazirmatn({
-  subsets: ['arabic'],
-  weight: ['300', '400', '500'],
-  variable: '--font-fa',
+const vazirmatnLatin = localFont({
+  src: './fonts/vazirmatn-latin.woff2',
+  weight: '100 900',
+  variable: '--font-fa-latin',
   display: 'swap',
 });
 
@@ -42,11 +54,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className={`${cormorant.variable} ${dmSans.variable} ${vazirmatn.variable} bg-linen text-soul antialiased`}>
+      <body
+        className={`${cormorant.variable} ${dmSans.variable} ${vazirmatnArabic.variable} ${vazirmatnLatin.variable} bg-linen text-soul antialiased`}
+      >
         {children}
       </body>
     </html>
