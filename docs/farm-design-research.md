@@ -58,7 +58,7 @@ The farm stays productive first (Italian model); the walled arrival court and lo
 | --- | --- |
 | Orchard 1,200 | Orchard sanctuary — pomegranate, fig, olive, citrus (1,200) |
 | Kitchen garden 550 | Four-quarter kitchen garden (700) |
-| Laying hens 350 | Hen orchard & egg station (300) |
+| Laying poultry 350 | Poultry orchard & egg station (300) |
 | Freshwater fish pilot 300 | removed — the pond is now part of the water court |
 | Retreat pavilion 550 | Farm-table pavilion & open kitchen (500) |
 | Water, compost & service 400 | Water court & rain garden (350) + Arrival court & welcome gate (300) |
