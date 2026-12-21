@@ -22,12 +22,12 @@
 
   /* ── Persian / RTL ─────────────────────────────────────────────────────── */
   [dir='rtl'][lang='fa'] {
-    --font-display: var(--font-fa), 'Vazirmatn', system-ui, sans-serif;
-    --font-body: var(--font-fa), 'Vazirmatn', system-ui, sans-serif;
+    --font-display: var(--font-fa-arabic), var(--font-fa-latin), system-ui, sans-serif;
+    --font-body: var(--font-fa-arabic), var(--font-fa-latin), system-ui, sans-serif;
   }
 
   [dir='rtl'][lang='fa'] {
-    font-family: var(--font-fa), 'Vazirmatn', system-ui, sans-serif;
+    font-family: var(--font-fa-arabic), var(--font-fa-latin), system-ui, sans-serif;
     line-height: 1.9;
   }
 
@@ -35,7 +35,7 @@
   [dir='rtl'][lang='fa'] h2,
   [dir='rtl'][lang='fa'] h3,
   [dir='rtl'][lang='fa'] h4 {
-    font-family: var(--font-fa), 'Vazirmatn', system-ui, sans-serif;
+    font-family: var(--font-fa-arabic), var(--font-fa-latin), system-ui, sans-serif;
     font-weight: 500;
     letter-spacing: 0;
     line-height: 1.5;
