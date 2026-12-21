@@ -6,6 +6,12 @@ const playImage = '/assets/images/family-farm-play-garden.webp';
 
 export default function FarmPlayGarden({ locale }: { locale: Locale }) {
   const number = new Intl.NumberFormat(locale);
+  const markers = farmPlayFeatures
+    .map((feature, index) => ({ ...feature, position: index + 1 }))
+    .filter(
+      (feature): feature is typeof feature & { x: number; y: number } =>
+        typeof feature.x === 'number' && typeof feature.y === 'number',
+    );
 
   return (
     <section id="farm-play" aria-labelledby="farm-play-title" className="scroll-mt-24 bg-linen py-16 lg:py-24">
@@ -25,15 +31,15 @@ export default function FarmPlayGarden({ locale }: { locale: Locale }) {
                 sizes="(min-width: 1024px) 760px, 94vw"
                 className="object-cover"
               />
-              {farmPlayFeatures.map(({ id, x, y, title }, index) => (
+              {markers.map(({ id, x, y, title, position }) => (
                 <a
                   key={id}
                   href={`#farm-play-${id}`}
-                  aria-label={`${number.format(index + 1)}. ${title[locale]}`}
+                  aria-label={`${number.format(position)}. ${title[locale]}`}
                   style={{ left: `${x}%`, top: `${y}%` }}
                   className="absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-soul text-xs font-medium text-white shadow hover:bg-white hover:text-soul focus-visible:z-10 sm:size-9 sm:border-2 sm:text-sm"
                 >
-                  {number.format(index + 1)}
+                  {number.format(position)}
                 </a>
               ))}
             </div>
@@ -45,7 +51,7 @@ export default function FarmPlayGarden({ locale }: { locale: Locale }) {
             </figcaption>
           </figure>
           <ol className="grid gap-3">
-            {farmPlayFeatures.map(({ id, title, detail, planned }, index) => (
+            {farmPlayFeatures.map(({ id, title, detail, planned, pictured }, index) => (
               <li
                 key={id}
                 id={`farm-play-${id}`}
@@ -58,6 +64,11 @@ export default function FarmPlayGarden({ locale }: { locale: Locale }) {
                   {planned && (
                     <span className="rounded-full border border-soul/25 px-2 py-0.5 text-[11px] uppercase tracking-wide text-soul/75">
                       {farmPlay.planned[locale]}
+                    </span>
+                  )}
+                  {pictured === false && (
+                    <span className="rounded-full border border-dashed border-soul/30 px-2 py-0.5 text-[11px] uppercase tracking-wide text-soul/75">
+                      {farmPlay.notPictured[locale]}
                     </span>
                   )}
                 </div>
