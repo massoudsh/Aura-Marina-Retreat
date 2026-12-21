@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import FarmDesignOptions from '@/components/sections/FarmDesignOptions';
+import FarmEntrances from '@/components/sections/FarmEntrances';
 import FarmMap from '@/components/sections/FarmMap';
 import FarmPlayGarden from '@/components/sections/FarmPlayGarden';
 import FarmPlan from '@/components/sections/FarmPlan';
@@ -34,11 +36,13 @@ export default function HomePage({ params: { locale } }: { params: { locale: Loc
           </div>
         </div>
       </section>
+      <FarmDesignOptions locale={locale} />
       <FarmMap locale={locale} />
       <FarmPlayGarden locale={locale} />
       <FarmPlan locale={locale} />
       <FarmSequence id="farm-day" title={farmCopy.day[locale]} items={localize(farmDay)} />
       <FarmSequence id="farm-phases" title={farmCopy.phases[locale]} items={localize(farmPhases)} dark />
+      <FarmEntrances locale={locale} />
       <section className="bg-linen py-16 text-center lg:py-24">
         <div className="container-site">
           <h2 className="mb-4 max-w-none font-display text-display-md font-light">{farmCopy.enquiry[locale]}</h2>

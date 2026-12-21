@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { farmCopy, farmLinks, farmPlay } from '@/src/pages/farm.content';
+import { farmAccess, farmCopy, farmDesign, farmLinks, farmPlay } from '@/src/pages/farm.content';
 import { LOCALES, type Locale } from '@/types';
 
 export default function Navigation({ locale }: { locale: Locale }) {
@@ -11,11 +11,13 @@ export default function Navigation({ locale }: { locale: Locale }) {
   const pathname = usePathname() ?? '';
   const onEnquiry = pathname === book || pathname === encodeURI(book);
   const sections = [
-    { id: 'farm-map', label: locale === 'fa' ? 'نقشهٔ سه‌بعدی' : locale === 'es' ? 'Mapa 3D' : '3D map' },
-    { id: 'farm-play', label: farmPlay.nav[locale] },
-    { id: 'farm-plan', label: farmCopy.plan[locale] },
-    { id: 'farm-day', label: farmCopy.day[locale] },
-    { id: 'farm-phases', label: farmCopy.phases[locale] },
+    { id: 'farm-map', label: locale === 'fa' ? 'نقشهٔ سه‌بعدی' : locale === 'es' ? 'Mapa 3D' : '3D map', wide: false },
+    { id: 'farm-design', label: farmDesign.nav[locale], wide: true },
+    { id: 'farm-play', label: farmPlay.nav[locale], wide: false },
+    { id: 'farm-plan', label: farmCopy.plan[locale], wide: false },
+    { id: 'farm-day', label: farmCopy.day[locale], wide: false },
+    { id: 'farm-phases', label: farmCopy.phases[locale], wide: false },
+    { id: 'farm-access', label: farmAccess.nav[locale], wide: true },
   ];
 
   return (
@@ -26,8 +28,10 @@ export default function Navigation({ locale }: { locale: Locale }) {
           <span className="font-display text-xl">Heaven Flow</span>
         </Link>
         <ul className="hidden items-center gap-4 lg:flex">
-          {sections.map(({ id, label }) => (
-            <li key={id}><Link href={`${home}#${id}`} className="inline-flex min-h-11 items-center text-sm hover:underline">{label}</Link></li>
+          {sections.map(({ id, label, wide }) => (
+            <li key={id} className={wide ? 'hidden xl:block' : undefined}>
+              <Link href={`${home}#${id}`} className="inline-flex min-h-11 items-center text-sm hover:underline">{label}</Link>
+            </li>
           ))}
         </ul>
         <div className="flex items-center gap-2 sm:gap-4">

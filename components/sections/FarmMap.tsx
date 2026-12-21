@@ -5,26 +5,26 @@ import type { Locale } from '@/types';
 
 // Positions are percentages of the full, uncropped isometric rendering.
 const markers = [
-  { id: 'orchard', x: 34, y: 23 },
-  { id: 'garden', x: 21, y: 41 },
-  { id: 'hens', x: 74, y: 28 },
-  { id: 'fish', x: 84, y: 43 },
-  { id: 'retreat', x: 73, y: 56 },
-  { id: 'systems', x: 49, y: 12 },
-  { id: 'trails', x: 92, y: 59 },
+  { id: 'orchard', x: 34, y: 22 },
+  { id: 'garden', x: 19, y: 39 },
+  { id: 'hens', x: 73, y: 25 },
+  { id: 'water', x: 42, y: 9.5 },
+  { id: 'table', x: 73, y: 55 },
+  { id: 'trail', x: 89, y: 59 },
   { id: 'pool', x: 69, y: 73 },
   { id: 'fire', x: 53, y: 41 },
-  { id: 'entry', x: 40, y: 77 },
-  { id: 'service-entry', x: 76, y: 18 },
+  { id: 'arrival', x: 40, y: 78 },
+  { id: 'service-entry', x: 76, y: 16 },
   { id: 'rest', x: 19, y: 56 },
-  { id: 'wellness', x: 39, y: 55 },
+  { id: 'workshop', x: 36, y: 53 },
+  { id: 'family', x: 61, y: 11 },
 ] as const;
 
 const amenities = {
-  entry: { en: 'Guest welcome gate', es: 'Entrada de visitantes', fa: 'ورودی مهمانان' },
   'service-entry': { en: 'Separate service gate', es: 'Entrada de servicio separada', fa: 'ورودی جداگانهٔ خدمات' },
   rest: { en: 'Shaded rest stop', es: 'Descanso a la sombra', fa: 'استراحتگاه سایه‌دار' },
-  wellness: { en: 'Movement and retreat space', es: 'Espacio de movimiento y retiro', fa: 'فضای حرکات آرام و خلوت' },
+  workshop: { en: 'Workshop & tasting barn', es: 'Taller y sala de cata', fa: 'کارگاه و اتاق چشیدن' },
+  family: { en: 'Family house · private', es: 'Casa de la familia · privada', fa: 'خانهٔ خانواده · خصوصی' },
 };
 
 const mapImage = '/assets/images/family-farm-3d-map.webp';
@@ -45,7 +45,7 @@ export default function FarmMap({ locale }: { locale: Locale }) {
           {t(locale, { en: 'Explore the 3D farm map', es: 'Explora el mapa 3D de la granja', fa: 'نقشهٔ سه‌بعدی مزرعه را ببینید' })}
         </h2>
         <p className="mb-6 max-w-3xl text-soul/80">
-          {t(locale, { en: 'Follow the running loop around the farm, gather at the central fire courtyard, or find the guest pool and the separate fish pilot.', es: 'Sigue el circuito perimetral, descubre el patio central con fogón y localiza la piscina y el piloto de acuicultura separado.', fa: 'مسیر دو را دور مزرعه دنبال کنید و حیاط مرکزی آتشدان، استخر مهمانان و بخش جداگانهٔ پرورش آزمایشی ماهی را پیدا کنید.' })}
+          {t(locale, { en: 'Follow the discovery trail past the four-quarter garden and the orchard, gather at the central fire courtyard, or find the water court, plunge pool, workshop barn and the private family house.', es: 'Sigue el sendero de descubrimiento por la huerta de cuatro cuadrantes y el huerto, reúnete en el patio central del fuego o localiza el patio del agua, la piscina, el taller y la casa privada de la familia.', fa: 'مسیر کشف را از کنار باغچهٔ چهاربخشی و باغستان دنبال کنید، در حیاط مرکزی آتشدان جمع شوید یا حیاط آب، استخر کوچک، کارگاه و خانهٔ خصوصی خانواده را پیدا کنید.' })}
         </p>
         <p className="mb-6 max-w-3xl text-soul/80">
           {t(locale, { en: 'The play garden — padel court, hedge maze and volleyball lawn — has its own concept rendering.', es: 'El jardín de juego —pista de pádel, laberinto de setos y voleibol— tiene su propia vista conceptual.', fa: 'باغ بازی — زمین پدل، هزارتو و زمین والیبال — تصویر مفهومی جداگانه‌ای دارد.' })}{' '}
@@ -55,7 +55,7 @@ export default function FarmMap({ locale }: { locale: Locale }) {
         </p>
         <figure>
           <div className="relative aspect-video overflow-hidden rounded-xl border border-soul/15 bg-linen">
-            <Image src={mapImage} alt={t(locale, { en: 'Isometric farm concept with a perimeter track, central circular courtyard and a separate pool and fish pond.', es: 'Vista isométrica con circuito perimetral, patio circular central, piscina y estanque separados.', fa: 'نمای سه‌بعدی مزرعه با مسیر پیرامونی، حیاط دایره‌ای مرکزی، استخر و حوض جداگانهٔ ماهی.' })} fill sizes="(min-width: 1280px) 1184px, 94vw" className="object-contain" />
+            <Image src={mapImage} alt={t(locale, { en: 'Isometric farm concept with a perimeter trail, a four-quarter garden, an orchard, a central circular fire courtyard, a water court, a plunge pool and a wildlife pond.', es: 'Vista isométrica con sendero perimetral, huerta de cuatro cuadrantes, huerto frutal, patio circular del fuego, patio del agua, piscina y estanque.', fa: 'نمای سه‌بعدی مزرعه با مسیر پیرامونی، باغچهٔ چهاربخشی، باغستان، حیاط دایره‌ای آتشدان، حیاط آب، استخر کوچک و حوضچه.' })} fill sizes="(min-width: 1280px) 1184px, 94vw" className="object-contain" />
             {points.map(({ id, x, y, label }, index) => (
               <a key={id} href={`#farm-map-${id}`} aria-label={`${number.format(index + 1)}. ${label}`}
                 style={{ left: `${x}%`, top: `${y}%` }}
