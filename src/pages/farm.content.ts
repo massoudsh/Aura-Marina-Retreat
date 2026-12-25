@@ -157,21 +157,21 @@ export const farmPhaseOneCopy = {
     fa: 'فاز اول تمامِ دستگاهی است که مزرعه برای شروع کاشت لازم دارد — نه فهرست آرزوها. سی‌وشش قلم در شش سامانه، به‌اندازهٔ ۱۹۰۰ مترمربع باغستان و باغچه در زمین ۵۰۰۰ مترمربعی. هر چیز دیگری تا باز شدن دروازه‌اش خط‌چین و خاموش می‌ماند.',
   },
   planKicker: { en: 'Figure 1', es: 'Figura 1', fa: 'شکل ۱' },
-  drawingTitle: { en: 'Phase 1 working plan · 100 × 50 m assumed site', es: 'Plano de trabajo de la fase 1 · parcela supuesta de 100 × 50 m', fa: 'نقشهٔ کارِ فاز اول · زمین فرضی ۱۰۰ × ۵۰ متر' },
+  drawingTitle: { en: 'Phase 1 working plan · 25 × 200 m assumed site', es: 'Plano de trabajo de la fase 1 · parcela supuesta de 25 × 200 m', fa: 'نقشهٔ کارِ فاز اول · زمین فرضی ۲۵ در ۲۰۰ متر' },
   calloutsTitle: { en: 'Key to the numbered callouts', es: 'Clave de las llamadas numeradas', fa: 'راهنمای نشانه‌های شماره‌دار' },
   scheduleTitle: { en: 'Phase 1 equipment schedule', es: 'Listado de equipos de la fase 1', fa: 'فهرست تجهیزات فاز اول' },
   scheduleNote: { en: 'Thirty-six ordered lines in six systems. Quantities are confirmed after the survey, the soil and water tests and the dry-season budget; reference codes match the callouts on the plan.', es: 'Treinta y seis partidas en seis sistemas. Las cantidades se confirman tras el levantamiento, los análisis de suelo y agua y el presupuesto de época seca; los códigos coinciden con las llamadas del plano.', fa: 'سی‌وشش قلم در شش سامانه. مقادیر پس از نقشه‌برداری، آزمایش خاک و آب و بودجهٔ فصل خشک تأیید می‌شوند؛ کدها با نشانه‌های روی نقشه هم‌خوان‌اند.' },
   notIncludedTitle: { en: 'What Phase 1 does not include', es: 'Lo que la fase 1 no incluye', fa: 'آنچه در فاز اول نیست' },
   notIncluded: { en: 'Nothing for guests is built in Phase 1: no guest gate, arrival court, toilets, kitchen, pavilion, fish pond, pool, play garden or poultry. Those wait behind the Phase 2 and Phase 3 gates, and the dashed and hatched parts of the drawing are there only to show where they would sit.', es: 'En la fase 1 no se construye nada para visitantes: ni portón de invitados, ni patio de llegada, ni aseos, cocina, pabellón, estanque de peces, piscina, jardín de juego o aves. Todo eso espera tras las puertas de las fases 2 y 3; las zonas discontinuas y rayadas del plano solo muestran dónde irían.', fa: 'در فاز اول هیچ چیزی برای مهمان ساخته نمی‌شود: نه دروازهٔ مهمان، نه حیاط ورودی، سرویس بهداشتی، آشپزخانه، پاویون، حوضچهٔ ماهی، استخر، باغ بازی یا ماکیان. همهٔ این‌ها پشت دروازه‌های فاز ۲ و ۳ منتظرند و بخش‌های خط‌چین و هاشورخوردهٔ نقشه فقط جای آن‌ها را نشان می‌دهد.' },
   drawingAlt: {
-    en: 'Scaled Phase 1 working plan on an assumed 100 × 50 m site. Solid areas are built in Phase 1: a 40 × 30 m orchard of sixty fruit trees with three pollinator strips and drip lines, a 40 × 17.5 m four-quarter kitchen garden of sixteen raised beds around a cross channel, a water pad with two tanks, pump, filter and valve box, and a staff hub with the existing workshop, a shade nursery, three compost bays, a tool store, handwash point and service track. Dashed areas are Phase 2: the arrival court and the poultry orchard. A hatched eastern block is Phase 3 only if approved: table pavilion, pool, play garden and fire courtyard. Fifteen numbered callouts match the equipment schedule.',
-    es: 'Plano de trabajo a escala de la fase 1 sobre una parcela supuesta de 100 × 50 m. Las zonas sólidas se construyen en la fase 1: un huerto de 40 × 30 m con sesenta frutales, tres franjas de polinizadores y líneas de goteo; una huerta de cuatro cuadrantes de 40 × 17,5 m con dieciséis bancales en torno a un canal en cruz; una solera de agua con dos depósitos, bomba, filtro y arqueta de válvulas; y un núcleo de personal con el taller existente, semillero de sombra, tres módulos de compost, almacén de herramientas, lavamanos y pista de servicio. Las zonas discontinuas son la fase 2: patio de llegada y huerto de aves. Un bloque rayado al este es la fase 3 solo con aprobación: pabellón de la mesa, piscina, jardín de juego y patio del fuego. Quince llamadas numeradas remiten al listado de equipos.',
-    fa: 'نقشهٔ کارِ مقیاس‌دار فاز اول روی زمین فرضی ۱۰۰ در ۵۰ متر. بخش‌های توپر در فاز اول ساخته می‌شوند: باغستان ۴۰ در ۳۰ متر با شصت درخت مثمر، سه نوار گرده‌افشان و خطوط قطره‌ای؛ باغچهٔ چهاربخشی ۴۰ در ۱۷٫۵ متر با شانزده کرت گرد یک جویچهٔ صلیبی؛ بستر آب با دو مخزن، پمپ، فیلتر و حوضچهٔ شیر؛ و مرکز کارکنان با کارگاه موجود، خزانهٔ سایه‌دار، سه حجرهٔ کمپوست، انبار ابزار، محل شست‌وشوی دست و مسیر خدماتی. بخش‌های خط‌چین فاز دوم‌اند: حیاط ورودی و باغ ماکیان. بلوک هاشورخوردهٔ شرقی فقط با تأیید در فاز سوم ساخته می‌شود: پاویون سفره، استخر، باغ بازی و حیاط آتشدان. پانزده نشانهٔ شماره‌دار با فهرست تجهیزات هم‌خوان است.',
+    en: 'Scaled Phase 1 working plan on an assumed 25 × 200 m site, drawn as two 100 m lengths. Solid areas are built in Phase 1: a 48 × 25 m orchard of sixty fruit trees with three pollinator strips and drip lines; a 28 × 25 m four-quarter kitchen garden of sixteen raised beds around a cross channel; a 14 × 25 m water court with two tanks, pump, filter and valve manifold; and a 7 × 25 m staff hub with a shade nursery, three compost bays, handwash point and weather station. A 10 × 10 m existing workshop with a tool store and service yard starts the second length. Dashed areas are Phase 2: the arrival court with its guest gate and forecourt, and the fenced poultry orchard with a hen house. A hatched block is Phase 3 only if approved: play garden with padel court, hedge maze and fire circle, boulder and volleyball lawn; table pavilion with open kitchen and slatted terrace; fenced plunge pool; and fire courtyard. Fifteen numbered callouts match the equipment schedule.',
+    es: 'Plano de trabajo a escala de la fase 1 sobre una parcela supuesta de 25 × 200 m, dibujada en dos tramos de 100 m. Las zonas sólidas se construyen en la fase 1: un huerto de 48 × 25 m con sesenta frutales, tres franjas de polinizadores y líneas de goteo; una huerta de cuatro cuadrantes de 28 × 25 m con dieciséis bancales en torno a un canal en cruz; un patio del agua de 14 × 25 m con dos depósitos, bomba, filtro y colector de válvulas; y un núcleo de personal de 7 × 25 m con semillero de sombra, tres módulos de compost, lavamanos y estación meteorológica. El segundo tramo empieza con el taller existente de 10 × 10 m, con almacén de herramientas y patio de servicio. Las zonas discontinuas son la fase 2: el patio de llegada con su portón de invitados y antepatio, y el huerto de aves vallado con gallinero. Un bloque rayado es la fase 3 solo con aprobación: jardín de juego con pista de pádel, laberinto y círculo del fuego, roca y césped de voleibol; pabellón de la mesa con cocina abierta y terraza de listones; piscina vallada; y patio del fuego. Quince llamadas numeradas remiten al listado de equipos.',
+    fa: 'نقشهٔ کارِ مقیاس‌دار فاز اول روی زمین فرضی ۲۵ در ۲۰۰ متر که در دو قطعهٔ ۱۰۰ متری کشیده شده است. بخش‌های توپر در فاز اول ساخته می‌شوند: باغستان ۴۸ در ۲۵ متر با شصت درخت مثمر، سه نوار گرده‌افشان و خطوط قطره‌ای؛ باغچهٔ چهاربخشی ۲۸ در ۲۵ متر با شانزده کرت گرد یک جویچهٔ صلیبی؛ حیاط آب ۱۴ در ۲۵ متر با دو مخزن، پمپ، فیلتر و کلکتور شیر؛ و مرکز کارکنان ۷ در ۲۵ متر با خزانهٔ سایه‌دار، سه حجرهٔ کمپوست، محل شست‌وشوی دست و ایستگاه هواشناسی. قطعهٔ دوم با کارگاه موجود ۱۰ در ۱۰ متر، انبار ابزار و حیاط خدماتی آغاز می‌شود. بخش‌های خط‌چین فاز دوم‌اند: حیاط ورودی با دروازهٔ مهمان و پیش‌حیاط، و باغ ماکیانِ حصارکشی‌شده با لانهٔ مرغ. بلوک هاشورخورده فقط با تأیید در فاز سوم ساخته می‌شود: باغ بازی با زمین پدل، هزارتو و حلقهٔ آتشدان، صخره و زمین والیبال؛ پاویون سفره با آشپزخانهٔ باز و تراس چوبی؛ استخر کوچکِ حصارکشی‌شده؛ و حیاط آتشدان. پانزده نشانهٔ شماره‌دار با فهرست تجهیزات هم‌خوان است.',
   },
   drawingNote: {
-    en: 'Scaled vector masterplan on an assumed 100 × 50 m boundary with a 10 m grid — a drawing, not a survey. Solid colour = built in Phase 1 · dashed = Phase 2 · hatched = Phase 3 only if approved. Positions follow the concept render, not measured coordinates; the plan is re-drawn after the survey.',
-    es: 'Plano vectorial a escala sobre un límite supuesto de 100 × 50 m con retícula de 10 m: un dibujo, no un levantamiento. Color sólido = construido en la fase 1 · discontinuo = fase 2 · rayado = fase 3 solo con aprobación. Las posiciones siguen la imagen del concepto, no coordenadas medidas; se redibuja tras el levantamiento.',
-    fa: 'نقشهٔ برداریِ مقیاس‌دار روی مرز فرضی ۱۰۰ در ۵۰ متر — یک نقشهٔ ترسیمی است، نه نقشه‌برداری. رنگ توپر = ساخته‌شده در فاز ۱ · خط‌چین = فاز ۲ · هاشور = فاز ۳ فقط با تأیید. جای عناصر از تصویر مفهومی آمده، نه مختصات اندازه‌گیری‌شده؛ نقشه پس از نقشه‌برداری بازترسیم می‌شود.',
+    en: 'Scaled vector masterplan on an assumed 25 × 200 m boundary — the same strip drawn in two 100 m lengths — with a 10 m grid: a drawing, not a survey. Solid colour = built in Phase 1 · dashed = Phase 2 · hatched = Phase 3 only if approved. Positions follow the concept render, not measured coordinates; the plan is re-drawn after the survey.',
+    es: 'Plano vectorial a escala sobre un límite supuesto de 25 × 200 m —la misma franja dibujada en dos tramos de 100 m— con retícula de 10 m: un dibujo, no un levantamiento. Color sólido = construido en la fase 1 · discontinuo = fase 2 · rayado = fase 3 solo con aprobación. Las posiciones siguen la imagen del concepto, no coordenadas medidas; se redibuja tras el levantamiento.',
+    fa: 'نقشهٔ برداریِ مقیاس‌دار روی مرز فرضی ۲۵ در ۲۰۰ متر — همان نوار در دو قطعهٔ ۱۰۰ متری — با شبکهٔ ۱۰ متری: یک نقشهٔ ترسیمی است، نه نقشه‌برداری. رنگ توپر = ساخته‌شده در فاز ۱ · خط‌چین = فاز ۲ · هاشور = فاز ۳ فقط با تأیید. جای عناصر از تصویر مفهومی آمده، نه مختصات اندازه‌گیری‌شده؛ نقشه پس از نقشه‌برداری بازترسیم می‌شود.',
   },
   systemLabel: { en: 'System', es: 'Sistema', fa: 'سامانه' },
   codeLabel: { en: 'Ref', es: 'Ref.', fa: 'کد' },
@@ -431,47 +431,56 @@ export const farmPhaseOneItemCount = farmPhaseOneSystems.reduce((total, system) 
 // Labels for the Phase 1 scaled drawing (SVG component reads only from here).
 export const farmPhaseOneDrawingCopy: {
   orchard: Localized; orchardSub: Localized; garden: Localized; gardenSub: Localized;
-  waterCourt: Localized; waterLine1: Localized; waterLine2: Localized;
-  hub: Localized; workshop: Localized; workshopNote: Localized; nursery: Localized; compost: Localized; tools: Localized; weather: Localized;
-  track: Localized; gate: Localized; arrival: Localized; arrivalSub: Localized; hens: Localized; hensSub: Localized;
-  fire: Localized; fireSub: Localized; p3Title: Localized; p3Lines: Localized[];
+  waterCourt: Localized; hub: Localized; workshop: Localized; workshopNote: Localized; yard: Localized;
+  nursery: Localized; compost: Localized; weather: Localized;
+  track: Localized; gate: Localized; arrival: Localized; arrivalSub: Localized; welcomeBoard: Localized; guestGate: Localized;
+  hens: Localized; hensSub: Localized; coop: Localized;
+  padel: Localized; boulder: Localized; volleyball: Localized;
+  tablePavilion: Localized; openKitchen: Localized; poolLabel: Localized; p3Short: Localized;
+  fire: Localized; fireSub: Localized; p3Title: Localized;
+  legendP1: Localized; legendP2: Localized; legendP3: Localized; foldNote: Localized;
   notSurvey: Localized; north: Localized; dimX: Localized; dimY: Localized; area: Localized; scaleUnit: Localized;
 } = {
   orchard: { en: 'Orchard · 1,200 m²', es: 'Huerto · 1.200 m²', fa: 'باغستان · ۱۲۰۰ م²' },
-  orchardSub: { en: '60 trees · 6 rows of 10 · drip line + pollinator strips', es: '60 árboles · 6 filas de 10 · goteo y franjas de polinizadores', fa: '۶۰ درخت · ۶ ردیف ده‌تایی · قطره‌ای و نوار گرده‌افشان' },
+  orchardSub: { en: '48 × 25 m · 60 trees · 6 rows of 10 · drip line + pollinator strips', es: '48 × 25 m · 60 árboles · 6 filas de 10 · goteo y franjas de polinizadores', fa: '۴۸ در ۲۵ متر · ۶۰ درخت · ۶ ردیف ده‌تایی · قطره‌ای و نوار گرده‌افشان' },
   garden: { en: 'Four-quarter kitchen garden · 700 m²', es: 'Huerta de cuatro cuadrantes · 700 m²', fa: 'باغچهٔ چهاربخشی · ۷۰۰ م²' },
-  gardenSub: { en: '16 beds · watering channel · picking path', es: '16 bancales · canal de riego · senda de recolección', fa: '۱۶ کرت · جویچهٔ آب · مسیر برداشت' },
+  gardenSub: { en: '28 × 25 m · 16 beds · watering channel · picking path', es: '28 × 25 m · 16 bancales · canal de riego · senda de recolección', fa: '۲۸ در ۲۵ متر · ۱۶ کرت · جویچهٔ آب · مسیر برداشت' },
   waterCourt: { en: 'Water court', es: 'Patio del agua', fa: 'حیاط آب' },
-  waterLine1: { en: 'Phase 1: tanks, pump, filter', es: 'Fase 1: depósitos, bomba, filtro', fa: 'فاز ۱: مخزن، پمپ، فیلتر' },
-  waterLine2: { en: 'Phase 3: pond & pergola', es: 'Fase 3: estanque y pérgola', fa: 'فاز ۳: حوضچه و پرگولا' },
   hub: { en: 'Staff hub', es: 'Núcleo de personal', fa: 'مرکز کارکنان' },
   workshop: { en: 'Workshop', es: 'Taller', fa: 'کارگاه' },
   workshopNote: { en: '(existing)', es: '(existente)', fa: '(موجود)' },
+  yard: { en: 'Service yard', es: 'Patio de servicio', fa: 'حیاط خدماتی' },
   nursery: { en: 'Nursery', es: 'Semillero', fa: 'خزانه' },
   compost: { en: 'Compost', es: 'Compost', fa: 'کمپوست' },
-  tools: { en: 'Tools', es: 'Herramientas', fa: 'ابزار' },
   weather: { en: 'Weather', es: 'Meteo', fa: 'هوا' },
   track: { en: 'Service track · Phase 1', es: 'Pista de servicio · fase 1', fa: 'مسیر خدماتی · فاز ۱' },
   gate: { en: 'Service gate (temp.)', es: 'Portón de servicio (temp.)', fa: 'دروازهٔ خدمات (موقت)' },
   arrival: { en: 'Arrival court · 300 m²', es: 'Patio de llegada · 300 m²', fa: 'حیاط ورودی · ۳۰۰ م²' },
   arrivalSub: { en: 'PHASE 2', es: 'FASE 2', fa: 'فاز ۲' },
+  welcomeBoard: { en: 'Welcome board', es: 'Panel de bienvenida', fa: 'تختهٔ خوش‌آمد' },
+  guestGate: { en: 'Guest gate', es: 'Portón de invitados', fa: 'دروازهٔ مهمان' },
   hens: { en: 'Poultry · 300 m²', es: 'Aves · 300 m²', fa: 'ماکیان · ۳۰۰ م²' },
   hensSub: { en: 'PHASE 2', es: 'FASE 2', fa: 'فاز ۲' },
+  coop: { en: 'Hen house', es: 'Gallinero', fa: 'لانهٔ مرغ' },
+  padel: { en: 'Padel court · 10 × 20 m', es: 'Pista de pádel · 10 × 20 m', fa: 'زمین پدل · ۱۰ در ۲۰ متر' },
+  boulder: { en: 'Competition boulder', es: 'Roca de competición', fa: 'صخرهٔ مسابقه‌ای' },
+  volleyball: { en: 'Volleyball lawn', es: 'Césped de voleibol', fa: 'زمین والیبال' },
+  tablePavilion: { en: 'Table pavilion', es: 'Pabellón de la mesa', fa: 'پاویون سفره' },
+  openKitchen: { en: 'Open kitchen · slatted terrace', es: 'Cocina abierta · terraza de listones', fa: 'آشپزخانهٔ باز · تراس چوبی' },
+  poolLabel: { en: 'Plunge pool', es: 'Piscina', fa: 'استخر کوچک' },
+  p3Short: { en: 'Phase 3 · 200 m²', es: 'Fase 3 · 200 m²', fa: 'فاز ۳ · ۲۰۰ م²' },
   fire: { en: 'Fire courtyard', es: 'Patio del fuego', fa: 'حیاط آتشدان' },
   fireSub: { en: 'Phase 3', es: 'Fase 3', fa: 'فاز ۳' },
   p3Title: { en: 'PHASE 3 · ONLY IF APPROVED', es: 'FASE 3 · SOLO CON APROBACIÓN', fa: 'فاز ۳ · فقط با تأیید' },
-  p3Lines: [
-    { en: 'Table pavilion & open kitchen', es: 'Pabellón de la mesa y cocina abierta', fa: 'پاویون سفره و آشپزخانهٔ باز' },
-    { en: 'Plunge pool · fire courtyard', es: 'Piscina · patio del fuego', fa: 'استخر کوچک · حیاط آتشدان' },
-    { en: 'Play garden: padel · hedge maze', es: 'Jardín de juego: pádel · laberinto', fa: 'باغ بازی: پدل · هزارتوی پرچین' },
-    { en: 'Competition boulder · volleyball', es: 'Roca de competición · voleibol', fa: 'صخرهٔ مسابقه‌ای · والیبال' },
-    { en: 'Water-court pond & pergola', es: 'Estanque y pérgola del patio del agua', fa: 'حوضچه و پرگولای حیاط آب' },
-  ],
+  legendP1: { en: 'Built in Phase 1', es: 'Construido en la fase 1', fa: 'ساخته‌شده در فاز ۱' },
+  legendP2: { en: 'Phase 2', es: 'Fase 2', fa: 'فاز ۲' },
+  legendP3: { en: 'Phase 3 · only if approved', es: 'Fase 3 · solo con aprobación', fa: 'فاز ۳ · فقط با تأیید' },
+  foldNote: { en: 'The same 25 × 200 m strip, drawn in two 100 m lengths (west → east)', es: 'La misma franja de 25 × 200 m, dibujada en dos tramos de 100 m (oeste → este)', fa: 'همان نوار ۲۵ در ۲۰۰ متر، در دو قطعهٔ ۱۰۰ متری (غرب به شرق) کشیده شده' },
   notSurvey: { en: 'Indicative layout — not a survey', es: 'Trazado orientativo, no es un levantamiento', fa: 'چیدمان پیشنهادی — نقشه‌برداری نیست' },
   north: { en: 'N', es: 'N', fa: 'ش' },
-  dimX: { en: '100 m', es: '100 m', fa: '۱۰۰ متر' },
-  dimY: { en: '50 m', es: '50 m', fa: '۵۰ متر' },
-  area: { en: '5,000 m² · 0.5 ha site', es: 'Parcela de 5.000 m² · 0,5 ha', fa: 'زمین ۵۰۰۰ م² · نیم هکتار' },
+  dimX: { en: '200 m', es: '200 m', fa: '۲۰۰ متر' },
+  dimY: { en: '25 m', es: '25 m', fa: '۲۵ متر' },
+  area: { en: '25 × 200 m site · 5,000 m²', es: 'Parcela de 25 × 200 m · 5.000 m²', fa: 'زمین ۲۵ در ۲۰۰ متر · ۵۰۰۰ م²' },
   scaleUnit: { en: 'm', es: 'm', fa: 'متر' },
 };
 

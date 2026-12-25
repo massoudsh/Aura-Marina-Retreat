@@ -37,12 +37,13 @@ it('gives Phase 1 a full dossier: drawing, callout key, 36 lines of equipment, r
   expect(within(dossier).getByRole('heading', { level: 4, name: farmPhaseOneCopy.drawingTitle.en })).toBeInTheDocument();
 
   const plan = screen.getByTestId('farm-phase-one-plan');
-  expect(plan).toHaveAttribute('viewBox', '0 0 1120 660');
+  expect(plan).toHaveAttribute('viewBox', '0 0 1120 730');
   expect(plan).toHaveAttribute('role', 'img');
   expect(plan.querySelectorAll('[data-callout]')).toHaveLength(farmPhaseOneCallouts.length);
   expect(plan.querySelectorAll('[data-tree]')).toHaveLength(60);
   expect(plan.querySelectorAll('[data-bed]')).toHaveLength(16);
   expect(plan.querySelectorAll('[data-zone]')).toHaveLength(8);
+  expect(plan.querySelectorAll('[data-structure]')).toHaveLength(23);
 
   const key = dossier.querySelector('[data-block="callouts"]');
   expect(key).not.toBeNull();
