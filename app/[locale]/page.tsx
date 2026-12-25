@@ -4,10 +4,11 @@ import Link from 'next/link';
 import FarmDesignOptions from '@/components/sections/FarmDesignOptions';
 import FarmEntrances from '@/components/sections/FarmEntrances';
 import FarmMap from '@/components/sections/FarmMap';
+import FarmPhases from '@/components/sections/FarmPhases';
 import FarmPlayGarden from '@/components/sections/FarmPlayGarden';
 import FarmPlan from '@/components/sections/FarmPlan';
 import FarmSequence from '@/components/sections/FarmSequence';
-import { farmCopy, farmDay, farmLinks, farmPhases } from '@/src/pages/farm.content';
+import { farmCopy, farmDay, farmLinks } from '@/src/pages/farm.content';
 import type { Locale } from '@/types';
 
 export function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Metadata {
@@ -41,7 +42,7 @@ export default function HomePage({ params: { locale } }: { params: { locale: Loc
       <FarmPlayGarden locale={locale} />
       <FarmPlan locale={locale} />
       <FarmSequence id="farm-day" title={farmCopy.day[locale]} items={localize(farmDay)} />
-      <FarmSequence id="farm-phases" title={farmCopy.phases[locale]} items={localize(farmPhases)} dark />
+      <FarmPhases locale={locale} />
       <FarmEntrances locale={locale} />
       <section className="bg-linen py-16 text-center lg:py-24">
         <div className="container-site">
