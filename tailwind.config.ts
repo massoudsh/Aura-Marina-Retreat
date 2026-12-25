@@ -17,8 +17,10 @@ const config: Config = {
         terra:  '#C8713A',
       },
       fontFamily: {
-        display: ['Cormorant Garamond', 'Georgia', 'serif'],
-        body:    ['DM Sans', 'system-ui', 'sans-serif'],
+        // Resolve through the CSS variables set by next/font/local (app/layout.tsx)
+        // so Tailwind utilities use the self-hosted fonts and the Persian overrides.
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+        body:    ['var(--font-body)', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'display-xl': ['4rem',   { lineHeight: '1.1', fontWeight: '300' }],

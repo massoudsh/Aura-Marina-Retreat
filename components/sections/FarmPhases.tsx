@@ -152,7 +152,7 @@ export default function FarmPhases({ locale }: { locale: Locale }) {
                       <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-md bg-soul text-sm font-semibold text-linen">
                         {system.letter}
                       </span>
-                      <h5 id={`farm-system-${system.id}`} className="font-display text-2xl font-light leading-none">{system.title[locale]}</h5>
+                      <h5 id={`farm-system-${system.id}`} className="max-w-none font-display text-2xl font-light leading-none">{system.title[locale]}</h5>
                       <bdi className="ms-auto text-xs tabular-nums text-soul/60">
                         {number.format(system.items.length)} {copy.itemLabel[locale]}
                       </bdi>

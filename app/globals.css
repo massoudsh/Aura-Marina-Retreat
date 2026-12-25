@@ -8,7 +8,7 @@
   a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid theme('colors.gold'); outline-offset: 4px; }
 
-  h1, h2, h3, h4 {
+  h1, h2, h3, h4, h5 {
     @apply font-display font-light text-soul;
     max-width: 18ch;
   }
@@ -34,7 +34,8 @@
   [dir='rtl'][lang='fa'] h1,
   [dir='rtl'][lang='fa'] h2,
   [dir='rtl'][lang='fa'] h3,
-  [dir='rtl'][lang='fa'] h4 {
+  [dir='rtl'][lang='fa'] h4,
+  [dir='rtl'][lang='fa'] h5 {
     font-family: var(--font-fa-arabic), var(--font-fa-latin), system-ui, sans-serif;
     font-weight: 500;
     letter-spacing: 0;
@@ -44,6 +45,19 @@
   [dir='rtl'][lang='fa'] .section-label,
   [dir='rtl'][lang='fa'] .btn {
     letter-spacing: 0;
+  }
+
+  /* Persian script joins letters — any tracking utility would break the word shape. */
+  [dir='rtl'][lang='fa'] [class*='tracking-'] {
+    letter-spacing: 0;
+  }
+
+  /* Italic is not part of Persian typography; the browser would fake an oblique. */
+  [dir='rtl'][lang='fa'] .italic,
+  [dir='rtl'][lang='fa'] .narrative-text,
+  [dir='rtl'][lang='fa'] em,
+  [dir='rtl'][lang='fa'] i {
+    font-style: normal;
   }
 
   [dir='rtl'][lang='fa'] .btn {
