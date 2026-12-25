@@ -1,7 +1,7 @@
 import type { Locale } from '@/types';
 
-type Localized = Record<Locale, string>;
-type FarmItem = { title: Localized; detail: Localized };
+export type Localized = Record<Locale, string>;
+export type FarmItem = { title: Localized; detail: Localized };
 
 export const farmZones: (FarmItem & { id: string; area: number; color: string; image: string; imageAlt: Localized })[] = [
   { id: 'arrival', area: 300, color: 'bg-[#a67c52]', image: '/assets/images/farm-zone-arrival.webp',
@@ -74,10 +74,146 @@ export const farmDay: FarmItem[] = [
   { title: { en: 'Share the harvest', es: 'Compartir la cosecha', fa: 'نشستن کنار سفرهٔ برداشت' }, detail: { en: 'Sit down at the long farm table, using farm produce when available and named local suppliers to fill gaps.', es: 'Siéntate a la mesa larga con productos de la granja cuando los haya y proveedores locales identificados en su defecto.', fa: 'پای سفرهٔ بلند مزرعه بنشینید؛ از محصولات مزرعه در زمان برداشت و از تولیدکنندگان محلی شناخته‌شده در زمان کمبود استفاده می‌شود.' } },
 ];
 
-export const farmPhases: FarmItem[] = [
-  { title: { en: 'Survey, water & planting', es: 'Estudio, agua y plantación', fa: 'بررسی زمین، آب و کاشت' }, detail: { en: 'Answer the access and input checklist, map existing uses, test soil and water, and check dry-season supply before planting orchard trees and the four-quarter garden.', es: 'Responder a la lista de accesos y datos, cartografiar usos, analizar suelo y agua y comprobar el suministro en época seca antes de plantar frutales y la huerta de cuatro cuadrantes.', fa: 'پاسخ‌دادن به فهرست ورودی‌ها و دسترسی‌ها، مشخص‌کردن کاربری‌های موجود، سنجش خاک و آب و بررسی تأمین آب فصل خشک، پیش از کاشت درختان باغستان و باغچهٔ چهاربخشی.' } },
-  { title: { en: 'Arrival court, poultry & small day visits', es: 'Patio de llegada, aves de corral y pequeñas visitas de día', fa: 'حیاط ورودی، ماکیان و بازدیدهای کوچک روزانه' }, detail: { en: 'Build the guest gate and arrival court, add poultry once care and egg handling are in place, then host small groups only after access, sanitation and food service are approved.', es: 'Construir el portón y el patio de llegada, incorporar aves de corral con un plan de cuidado y manejo de huevos, y recibir grupos pequeños solo con accesos, saneamiento y servicio de comidas aprobados.', fa: 'ساخت دروازه و حیاط ورودی، افزودن ماکیان پس از آماده‌شدن برنامهٔ مراقبت و نگهداری تخم‌مرغ، و پذیرش گروه‌های کوچک فقط پس از تأیید دسترسی، بهداشت و پذیرایی.' } },
-  { title: { en: 'Pavilion, water court & play garden only if approved', es: 'Pabellón, patio del agua y jardín de juego solo con aprobación', fa: 'پاویون، حیاط آب و باغ بازی، فقط در صورت تأیید' }, detail: { en: 'Add the farm-table pavilion and water court as funds and permits allow. Padel, lighting, the fire courtyard, the continuous maze, the competition boulder, the separate fish pond and the pool move ahead only after water, noise, fire and safety reviews pass.', es: 'Añadir el pabellón de la mesa y el patio del agua según fondos y permisos. El pádel, la iluminación, el patio del fuego, el laberinto continuo, la roca de competición, el estanque de peces independiente y la piscina avanzan solo tras superar las revisiones de agua, ruido, fuego y seguridad.', fa: 'افزودن پاویون سفرهٔ مزرعه و حیاط آب به‌اندازهٔ بودجه و مجوزها. پدل، نورپردازی، حیاط آتشدان، هزارتوی پیوسته، صخرهٔ مسابقه‌ای، حوضچهٔ جداگانهٔ ماهی و استخر تنها پس از عبور از بررسی‌های آب، سروصدا، آتش و ایمنی پیش می‌روند.' } },
+export type FarmPhaseStatus = 'now' | 'next' | 'conditional';
+export type FarmPhase = {
+  id: string;
+  number: string;
+  status: FarmPhaseStatus;
+  window: Localized;
+  title: Localized;
+  summary: Localized;
+  scope: FarmItem[];
+  gate: Localized;
+};
+
+export const farmPhases: FarmPhase[] = [
+  {
+    id: 'phase-1', number: '01', status: 'now',
+    window: { en: 'Months 0–12 · planted in the first six, proved over the first dry summer', es: 'Meses 0–12 · plantado en los seis primeros, probado en el primer verano seco', fa: 'ماه‌های ۰ تا ۱۲ · کاشت در شش ماه نخست، محک در نخستین تابستان خشک' },
+    title: { en: 'Survey, water & planting', es: 'Estudio, agua y plantación', fa: 'بررسی زمین، آب و کاشت' },
+    summary: { en: 'The working farm comes first: test before digging, secure the dry-season water, and plant an orchard and kitchen garden that can carry the first summer on stored rain.', es: 'Primero la granja productiva: analizar antes de excavar, asegurar el agua de la época seca y plantar un huerto y una huerta capaces de pasar el primer verano con agua de lluvia almacenada.', fa: 'اول خودِ مزرعهٔ فعال: پیش از هر بیل‌زدن آزمایش کن، آب فصل خشک را تأمین کن و باغستان و باغچه‌ای بکار که تابستان اول را با آب بارانِ ذخیره‌شده سر کنند.' },
+    scope: [
+      { title: { en: 'Survey & lab tests', es: 'Levantamiento y análisis', fa: 'نقشه‌برداری و آزمایش‌ها' }, detail: { en: 'Boundaries, levels, drainage and existing trees, plus three soil samples and one water sample before any input.', es: 'Límites, niveles, drenaje y árboles existentes, más tres muestras de suelo y una de agua antes de aportar nada.', fa: 'مرزها، تراز، زهکشی و درختان موجود، به‌همراه سه نمونهٔ خاک و یک نمونهٔ آب پیش از افزودن هر نهاده.' } },
+      { title: { en: 'Water & four drip zones', es: 'Agua y cuatro zonas de goteo', fa: 'آب و چهار ناحیهٔ قطره‌ای' }, detail: { en: 'Roof capture, two 10 m³ tanks, pump, filter, meters and four automated zones for orchard, garden and nursery.', es: 'Recogida de cubierta, dos depósitos de 10 m³, bomba, filtro, contadores y cuatro zonas automáticas para huerto, huerta y semillero.', fa: 'جمع‌آوری از بام، دو مخزن ۱۰ مترمکعبی، پمپ، فیلتر، کنتور و چهار ناحیهٔ خودکار برای باغستان، باغچه و خزانه.' } },
+      { title: { en: 'Orchard, garden & compost', es: 'Huerto, huerta y compost', fa: 'باغستان، باغچه و کمپوست' }, detail: { en: '60 fruit trees, 16 raised beds in four quarters, a shade nursery, three compost bays and pollinator strips.', es: '60 árboles frutales, 16 bancales en cuatro cuadrantes, semillero de sombra, tres bancales de compost y franjas para polinizadores.', fa: '۶۰ درخت مثمر، ۱۶ کرت در چهار بخش، خزانهٔ سایه‌دار، سه حجرهٔ کمپوست و نوارهای گل برای گرده‌افشان‌ها.' } },
+      { title: { en: 'Staff access & records', es: 'Acceso del personal y registros', fa: 'دسترسی کارکنان و سوابق' }, detail: { en: 'A 1.2 m service track, a locked enclosure, a handwash point, safety kit and weekly irrigation and input logs.', es: 'Pista de servicio de 1,2 m, recinto cerrado, lavamanos, botiquín y registros semanales de riego y consumos.', fa: 'مسیر خدماتی ۱٫۲ متری، محوطهٔ قفل‌دار، محل شست‌وشوی دست، جعبهٔ کمک‌های اولیه و دفترچه‌های هفتگی آبیاری و نهاده‌ها.' } },
+    ],
+    gate: { en: 'Exit gate: water budget signed and metered; 60 trees and 16 beds in the ground; four zones commissioned; at least 90% survival after one summer; family sign-off.', es: 'Puerta de salida: presupuesto de agua firmado y medido; 60 árboles y 16 bancales plantados; cuatro zonas en marcha; al menos 90% de supervivencia tras un verano; visto bueno de la familia.', fa: 'دروازهٔ عبور: بودجهٔ آب امضا و اندازه‌گیری‌شده؛ ۶۰ درخت و ۱۶ کرت کاشته‌شده؛ چهار ناحیه راه‌اندازی‌شده؛ دست‌کم ۹۰٪ زنده‌مانی پس از یک تابستان؛ و تأیید خانواده.' },
+  },
+  {
+    id: 'phase-2', number: '02', status: 'next',
+    window: { en: 'Only after the first dry summer · months 12–24', es: 'Solo tras el primer verano seco · meses 12–24', fa: 'فقط پس از نخستین تابستان خشک · ماه‌های ۱۲ تا ۲۴' },
+    title: { en: 'Arrival court, poultry & small day visits', es: 'Patio de llegada, aves de corral y pequeñas visitas de día', fa: 'حیاط ورودی، ماکیان و بازدیدهای کوچک روزانه' },
+    summary: { en: 'Open the farm a little at a time. Guests arrive through their own gate, see real work in progress, and are hosted in small groups only when the paperwork and the day-to-day routine both hold.', es: 'Abrir la granja poco a poco. Los visitantes entran por su propio portón, ven el trabajo real y se atienden en grupos pequeños solo cuando el papeleo y la rutina diaria se sostienen.', fa: 'مزرعه را ذره‌ذره باز می‌کنیم. مهمان از دروازهٔ خودش وارد می‌شود، کار واقعی مزرعه را می‌بیند و فقط زمانی در گروه‌های کوچک میزبانی می‌شود که هم مجوزها و هم روال روزمره سرِ جای خود باشند.' },
+    scope: [
+      { title: { en: 'Guest gate & arrival court (300 m²)', es: 'Portón y patio de llegada (300 m²)', fa: 'دروازه و حیاط ورودی (۳۰۰ مترمربع)' }, detail: { en: 'Welcome gate, drop-off, a level accessible path, handwash point and the day’s map board; no vehicles past this point.', es: 'Portón de bienvenida, llegada, camino llano y accesible, lavamanos y panel del mapa del día; sin vehículos más allá.', fa: 'دروازهٔ خوشامد، محل پیاده‌شدن، مسیر هموار و دسترس‌پذیر، محل شست‌وشوی دست و تابلوی نقشهٔ روز؛ خودرو از این نقطه به بعد وارد نمی‌شود.' } },
+      { title: { en: 'Poultry orchard & egg station (300 m²)', es: 'Huerto de aves y puesto de huevos (300 m²)', fa: 'باغ ماکیان و ایستگاه تخم‌مرغ (۳۰۰ مترمربع)' }, detail: { en: 'Secure poultry house, staff-only runs and a covered egg-handling and handwash point — built only after the care, veterinary and waste plans are written.', es: 'Caseta segura, corrales solo para personal y punto cubierto de manejo de huevos y lavamanos, solo tras redactar los planes de cuidado, veterinaria y residuos.', fa: 'خانهٔ ایمن ماکیان، محوطهٔ ویژهٔ کارکنان و نقطهٔ سرپوشیدهٔ نگهداری تخم‌مرغ و شست‌وشوی دست — فقط پس از نوشتن برنامهٔ مراقبت، دامپزشکی و پسماند.' } },
+      { title: { en: 'Discovery trail & labels (500 m²)', es: 'Sendero de descubrimiento y carteles (500 m²)', fa: 'مسیر کشف و برچسب‌ها (۵۰۰ مترمربع)' }, detail: { en: 'The labelled walking loop, cypress-and-hedge screen between guests and working areas, shaded rest stops and safe gate crossings.', es: 'El recorrido señalizado, pantalla de cipreses y setos entre visitantes y zonas de trabajo, descansos a la sombra y cruces de portón seguros.', fa: 'مسیر پیاده‌روی نشانه‌دار، دیوار سبز سرو و پرچین میان مهمان و بخش کاری، استراحتگاه‌های سایه‌دار و گذرگاه‌های ایمن از دروازه‌ها.' } },
+      { title: { en: 'Small day visits', es: 'Pequeñas visitas de día', fa: 'بازدیدهای کوچک روزانه' }, detail: { en: 'Invitation-only groups once access, sanitation, food service and emergency plans are approved; accessible toilets and a licensed kitchen or named local partners before meals are served.', es: 'Grupos solo por invitación cuando estén aprobados accesos, saneamiento, servicio de comidas y emergencias; aseos accesibles y cocina autorizada o socios locales identificados antes de servir.', fa: 'گروه‌های دعوتی، فقط پس از تأیید دسترسی، بهداشت، پذیرایی و طرح اضطراری؛ سرویس دسترس‌پذیر و آشپزخانهٔ مجاز یا همکاران محلی شناخته‌شده، پیش از سرو غذا.' } },
+    ],
+    gate: { en: 'Exit gate: approvals in hand; three invitation-only test days reviewed for staffing, water use and site impact before any more dates open.', es: 'Puerta de salida: permisos en mano; tres días de prueba por invitación evaluados en personal, consumo de agua e impacto antes de abrir más fechas.', fa: 'دروازهٔ عبور: مجوزها در دست؛ سه روز آزمایشیِ دعوتی از نظر نیروی انسانی، مصرف آب و اثر بر مزرعه بازبینی شود، پیش از باز کردن روزهای بیشتر.' },
+  },
+  {
+    id: 'phase-3', number: '03', status: 'conditional',
+    window: { en: 'Only if water, noise, fire & safety reviews pass', es: 'Solo si pasan las revisiones de agua, ruido, fuego y seguridad', fa: 'فقط در صورت عبور از بررسی‌های آب، سروصدا، آتش و ایمنی' },
+    title: { en: 'Pavilion, water court & play garden — only if approved', es: 'Pabellón, patio del agua y jardín de juego solo con aprobación', fa: 'پاویون، حیاط آب و باغ بازی، فقط در صورت تأیید' },
+    summary: { en: 'The amenities are considered last and one by one. Each line below is a separate decision: if its test fails, that item pauses or drops while the farm and Phase 2 visits carry on.', es: 'Los equipamientos se estudian al final y uno a uno. Cada línea es una decisión aparte: si su revisión falla, ese punto se aplaza o se descarta mientras la granja y las visitas de la fase 2 siguen.', fa: 'امکانات رفاهی آخر از همه و یکی‌یکی بررسی می‌شوند. هر بند جداگانه تصمیم‌گیری می‌شود: اگر بررسی‌اش رد شود، همان بند متوقف یا حذف می‌شود و مزرعه و بازدیدهای فاز ۲ به کار خود ادامه می‌دهند.' },
+    scope: [
+      { title: { en: 'Farm-table pavilion & open kitchen (500 m²)', es: 'Pabellón de la mesa y cocina abierta (500 m²)', fa: 'پاویون سفرهٔ مزرعه و آشپزخانهٔ باز (۵۰۰ مترمربع)' }, detail: { en: 'Long table under a pergola, open kitchen and tasting counter, accessible toilets and a covered workshop space — the Persian eyvan and Italian agriturismo table in one.', es: 'Mesa larga bajo pérgola, cocina abierta y mostrador de cata, aseos accesibles y espacio cubierto de taller: el eyván persa y la mesa del agriturismo italiano en uno.', fa: 'سفرهٔ بلند زیر پرگولا، آشپزخانهٔ باز و پیشخوان چشیدن، سرویس دسترس‌پذیر و فضای سرپوشیدهٔ کارگاه — ایوان ایرانی و سفرهٔ آگری‌توریسموی ایتالیایی یک‌جا.' } },
+      { title: { en: 'Water court & fish pond (350 m²)', es: 'Patio del agua y estanque de peces (350 m²)', fa: 'حیاط آب و حوضچهٔ ماهی (۳۵۰ مترمربع)' }, detail: { en: 'A narrow rill from the rain tank and shade pergola to a separate fish pond, kept apart from the pool and play garden; refills only if supply, permits and the dry-season budget confirm it.', es: 'Canal estrecho del depósito de lluvia y la pérgola al estanque de peces independiente, separado de la piscina y del jardín de juego; se llena solo si suministro, permisos y presupuesto de la época seca lo confirman.', fa: 'جویباری باریک از مخزن آب باران و پرگولای سایه تا حوضچهٔ جداگانهٔ ماهی، جدا از استخر و باغ بازی؛ پرکردنش تنها با تأیید تأمین آب، مجوزها و بودجهٔ فصل خشک.' } },
+      { title: { en: 'Play garden (750 m²)', es: 'Jardín de juego (750 m²)', fa: 'باغ بازی (۷۵۰ مترمربع)' }, detail: { en: 'Fenced padel court, one continuous walkable hedge maze around the fire courtyard, one competition boulder and a planned volleyball lawn — each subject to noise, lighting, water and safety review.', es: 'Pista de pádel vallada, un laberinto de setos continuo y transitable en torno al patio del fogón, una roca de competición y una pista de voleibol prevista, cada punto sujeto a revisión de ruido, luz, agua y seguridad.', fa: 'زمین محصور پدل، یک هزارتوی پیوسته و قابل پیاده‌روی از پرچین دور حیاط آتشدان، یک صخرهٔ مسابقه‌ای و زمین والیبال پیشنهادی — هر کدام مشروط به بررسی سروصدا، نورپردازی، آب و ایمنی.' } },
+      { title: { en: 'Fire courtyard & plunge pool (200 m² each)', es: 'Patio del fuego y piscina (200 m² cada uno)', fa: 'حیاط آتشدان و استخر کوچک (هر یک ۲۰۰ مترمربع)' }, detail: { en: 'A circular stone fire court used only under fire rules and seasonal restrictions, and a fenced alberca metered separately; both screened from neighbours and the family home.', es: 'Patio circular de piedra con fogón, solo bajo normativa y restricciones de temporada, y una alberca vallada con contador aparte; ambos aislados de vecinos y de la casa familiar.', fa: 'حیاط سنگی دایره‌ای آتشدان که تنها زیر مقررات آتش و محدودیت‌های فصلی استفاده می‌شود، و حوضچه‌ای محصور با کنتور جدا؛ هر دو جدا از همسایه‌ها و خانهٔ خانواده.' } },
+    ],
+    gate: { en: 'Exit gate: each item is approved on its own review. Funding, permits and the dry-season water budget must all still hold before anything is built.', es: 'Puerta de salida: cada punto se aprueba con su propia revisión. Financiación, permisos y presupuesto de agua de la época seca deben seguir en pie antes de construir nada.', fa: 'دروازهٔ عبور: هر بند با بررسی خودش تأیید می‌شود. بودجه، مجوزها و آب فصل خشک باید همچنان جواب بدهند، پیش از آنکه چیزی ساخته شود.' },
+  },
+];
+
+export const farmPhaseCopy = {
+  label: { en: 'Development plan', es: 'Plan de desarrollo', fa: 'برنامهٔ توسعه' },
+  title: { en: 'Three phases, one gate at a time', es: 'Tres fases, una puerta cada vez', fa: 'سه فاز، هر بار از یک دروازه' },
+  intro: {
+    en: 'We build in the order that earns its keep: prove the soil and water, plant and learn for a season, then invite guests — and only then weigh the amenities. Each phase has a written exit gate; if it is not met, the next phase waits.',
+    es: 'Construimos en el orden que se gana su sitio: comprobar suelo y agua, plantar y aprender una temporada, invitar después a los visitantes y solo entonces valorar los equipamientos. Cada fase tiene una puerta de salida escrita; si no se cumple, la siguiente espera.',
+    fa: 'به همان ترتیبی می‌سازیم که هزینه‌اش را دربیاورد: خاک و آب را ثابت کن، بکار و یک فصل یاد بگیر، بعد مهمان را دعوت کن و تنها آن‌وقت به امکانات فکر کن. هر فاز یک دروازهٔ عبورِ نوشته‌شده دارد؛ اگر برآورده نشود، فاز بعدی منتظر می‌ماند.',
+  },
+  phaseLabel: { en: 'Phase', es: 'Fase', fa: 'فاز' },
+  scopeLabel: { en: 'What this phase builds', es: 'Qué construye esta fase', fa: 'این فاز چه می‌سازد' },
+  gateLabel: { en: 'Exit gate', es: 'Puerta de salida', fa: 'دروازهٔ عبور' },
+  dossierLink: { en: 'Open the full Phase 1 dossier', es: 'Abrir el dosier completo de la fase 1', fa: 'دیدن پروندهٔ کامل فاز اول' },
+} satisfies Record<string, Localized>;
+
+export const farmPhaseStatusLabel: Record<FarmPhaseStatus, Localized> = {
+  now: { en: 'Ready to start', es: 'Lista para empezar', fa: 'آمادهٔ شروع' },
+  next: { en: 'After Phase 1', es: 'Tras la fase 1', fa: 'پس از فاز ۱' },
+  conditional: { en: 'Conditional', es: 'Condicional', fa: 'مشروط' },
+};
+
+export const farmPhaseOneCopy = {
+  kicker: { en: 'Phase 01 dossier', es: 'Dosier de la fase 01', fa: 'پروندهٔ فاز ۰۱' },
+  title: { en: 'Phase 1: every piece of the working kit, on one sheet', es: 'Fase 1: todo el equipo de trabajo en una hoja', fa: 'فاز اول: کلِ دستگاهِ کار، روی یک برگه' },
+  intro: {
+    en: 'Phase 1 is the whole apparatus the farm needs to start growing — not a wish list. Thirty-six ordered lines in six systems, sized for 1,900 m² of orchard and kitchen garden on the 5,000 m² site. Everything else stays dashed until its gate is opened.',
+    es: 'La fase 1 es todo el equipo que la granja necesita para empezar a producir, no una lista de deseos. Treinta y seis partidas en seis sistemas, dimensionadas para 1.900 m² de huerto y huerta en la parcela de 5.000 m². Todo lo demás sigue en línea discontinua hasta abrir su puerta.',
+    fa: 'فاز اول تمامِ دستگاهی است که مزرعه برای شروع کاشت لازم دارد — نه فهرست آرزوها. سی‌وشش قلم در شش سامانه، به‌اندازهٔ ۱۹۰۰ مترمربع باغستان و باغچه در زمین ۵۰۰۰ مترمربعی. هر چیز دیگری تا باز شدن دروازه‌اش خط‌چین و خاموش می‌ماند.',
+  },
+  planKicker: { en: 'Figure 1', es: 'Figura 1', fa: 'شکل ۱' },
+  drawingTitle: { en: 'Phase 1 working plan · 100 × 50 m assumed site', es: 'Plano de trabajo de la fase 1 · parcela supuesta de 100 × 50 m', fa: 'نقشهٔ کارِ فاز اول · زمین فرضی ۱۰۰ × ۵۰ متر' },
+  calloutsTitle: { en: 'Key to the numbered callouts', es: 'Clave de las llamadas numeradas', fa: 'راهنمای نشانه‌های شماره‌دار' },
+  scheduleTitle: { en: 'Phase 1 equipment schedule', es: 'Listado de equipos de la fase 1', fa: 'فهرست تجهیزات فاز اول' },
+  scheduleNote: { en: 'Thirty-six ordered lines in six systems. Quantities are confirmed after the survey, the soil and water tests and the dry-season budget; reference codes match the callouts on the plan.', es: 'Treinta y seis partidas en seis sistemas. Las cantidades se confirman tras el levantamiento, los análisis de suelo y agua y el presupuesto de época seca; los códigos coinciden con las llamadas del plano.', fa: 'سی‌وشش قلم در شش سامانه. مقادیر پس از نقشه‌برداری، آزمایش خاک و آب و بودجهٔ فصل خشک تأیید می‌شوند؛ کدها با نشانه‌های روی نقشه هم‌خوان‌اند.' },
+  notIncludedTitle: { en: 'What Phase 1 does not include', es: 'Lo que la fase 1 no incluye', fa: 'آنچه در فاز اول نیست' },
+  notIncluded: { en: 'Nothing for guests is built in Phase 1: no guest gate, arrival court, toilets, kitchen, pavilion, fish pond, pool, play garden or poultry. Those wait behind the Phase 2 and Phase 3 gates, and the dashed and hatched parts of the drawing are there only to show where they would sit.', es: 'En la fase 1 no se construye nada para visitantes: ni portón de invitados, ni patio de llegada, ni aseos, cocina, pabellón, estanque de peces, piscina, jardín de juego o aves. Todo eso espera tras las puertas de las fases 2 y 3; las zonas discontinuas y rayadas del plano solo muestran dónde irían.', fa: 'در فاز اول هیچ چیزی برای مهمان ساخته نمی‌شود: نه دروازهٔ مهمان، نه حیاط ورودی، سرویس بهداشتی، آشپزخانه، پاویون، حوضچهٔ ماهی، استخر، باغ بازی یا ماکیان. همهٔ این‌ها پشت دروازه‌های فاز ۲ و ۳ منتظرند و بخش‌های خط‌چین و هاشورخوردهٔ نقشه فقط جای آن‌ها را نشان می‌دهد.' },
+  drawingAlt: {
+    en: 'Scaled Phase 1 working plan on an assumed 100 × 50 m site. Solid areas are built in Phase 1: a 40 × 30 m orchard of sixty fruit trees with three pollinator strips and drip lines, a 40 × 17.5 m four-quarter kitchen garden of sixteen raised beds around a cross channel, a water pad with two tanks, pump, filter and valve box, and a staff hub with the existing workshop, a shade nursery, three compost bays, a tool store, handwash point and service track. Dashed areas are Phase 2: the arrival court and the poultry orchard. A hatched eastern block is Phase 3 only if approved: table pavilion, pool, play garden and fire courtyard. Fifteen numbered callouts match the equipment schedule.',
+    es: 'Plano de trabajo a escala de la fase 1 sobre una parcela supuesta de 100 × 50 m. Las zonas sólidas se construyen en la fase 1: un huerto de 40 × 30 m con sesenta frutales, tres franjas de polinizadores y líneas de goteo; una huerta de cuatro cuadrantes de 40 × 17,5 m con dieciséis bancales en torno a un canal en cruz; una solera de agua con dos depósitos, bomba, filtro y arqueta de válvulas; y un núcleo de personal con el taller existente, semillero de sombra, tres módulos de compost, almacén de herramientas, lavamanos y pista de servicio. Las zonas discontinuas son la fase 2: patio de llegada y huerto de aves. Un bloque rayado al este es la fase 3 solo con aprobación: pabellón de la mesa, piscina, jardín de juego y patio del fuego. Quince llamadas numeradas remiten al listado de equipos.',
+    fa: 'نقشهٔ کارِ مقیاس‌دار فاز اول روی زمین فرضی ۱۰۰ در ۵۰ متر. بخش‌های توپر در فاز اول ساخته می‌شوند: باغستان ۴۰ در ۳۰ متر با شصت درخت مثمر، سه نوار گرده‌افشان و خطوط قطره‌ای؛ باغچهٔ چهاربخشی ۴۰ در ۱۷٫۵ متر با شانزده کرت گرد یک جویچهٔ صلیبی؛ بستر آب با دو مخزن، پمپ، فیلتر و حوضچهٔ شیر؛ و مرکز کارکنان با کارگاه موجود، خزانهٔ سایه‌دار، سه حجرهٔ کمپوست، انبار ابزار، محل شست‌وشوی دست و مسیر خدماتی. بخش‌های خط‌چین فاز دوم‌اند: حیاط ورودی و باغ ماکیان. بلوک هاشورخوردهٔ شرقی فقط با تأیید در فاز سوم ساخته می‌شود: پاویون سفره، استخر، باغ بازی و حیاط آتشدان. پانزده نشانهٔ شماره‌دار با فهرست تجهیزات هم‌خوان است.',
+  },
+  drawingNote: {
+    en: 'Scaled vector masterplan on an assumed 100 × 50 m boundary with a 10 m grid — a drawing, not a survey. Solid colour = built in Phase 1 · dashed = Phase 2 · hatched = Phase 3 only if approved. Positions follow the concept render, not measured coordinates; the plan is re-drawn after the survey.',
+    es: 'Plano vectorial a escala sobre un límite supuesto de 100 × 50 m con retícula de 10 m: un dibujo, no un levantamiento. Color sólido = construido en la fase 1 · discontinuo = fase 2 · rayado = fase 3 solo con aprobación. Las posiciones siguen la imagen del concepto, no coordenadas medidas; se redibuja tras el levantamiento.',
+    fa: 'نقشهٔ برداریِ مقیاس‌دار روی مرز فرضی ۱۰۰ در ۵۰ متر — یک نقشهٔ ترسیمی است، نه نقشه‌برداری. رنگ توپر = ساخته‌شده در فاز ۱ · خط‌چین = فاز ۲ · هاشور = فاز ۳ فقط با تأیید. جای عناصر از تصویر مفهومی آمده، نه مختصات اندازه‌گیری‌شده؛ نقشه پس از نقشه‌برداری بازترسیم می‌شود.',
+  },
+  systemLabel: { en: 'System', es: 'Sistema', fa: 'سامانه' },
+  codeLabel: { en: 'Ref', es: 'Ref.', fa: 'کد' },
+  itemLabel: { en: 'Item', es: 'Partida', fa: 'قلم' },
+  specLabel: { en: 'Specification', es: 'Especificación', fa: 'مشخصه' },
+  qtyLabel: { en: 'Qty', es: 'Cantidad', fa: 'مقدار' },
+  contingentTitle: { en: 'Lines we do not order until the tests come back', es: 'Partidas que no pedimos hasta tener los análisis', fa: 'اقلامی که تا آمدن جواب آزمایش‌ها سفارش نمی‌دهیم' },
+  contingentIntro: {
+    en: 'Four of the biggest variables — water quantity, water quality, soil condition and access — change the list. Each result has a pre-agreed response so nobody has to improvise on site.',
+    es: 'Cuatro de las mayores variables —cantidad de agua, calidad, estado del suelo y acceso— cambian la lista. Cada resultado tiene una respuesta acordada de antemano para no improvisar en obra.',
+    fa: 'چهار متغیر بزرگ — مقدار آب، کیفیت آب، وضعیت خاک و دسترسی — فهرست را عوض می‌کنند. برای هر نتیجه پاسخ از پیش توافق‌شده داریم تا کسی مجبور نشود سرِ زمین بداهه تصمیم بگیرد.',
+  },
+  checksTitle: { en: 'Phase 1 exit gate — six checks before Phase 2', es: 'Puerta de salida de la fase 1: seis controles antes de la fase 2', fa: 'دروازهٔ عبور فاز ۱ — شش بررسی پیش از فاز ۲' },
+  checksIntro: {
+    en: 'Phase 2 does not start until the family signs off every line below. Missing one keeps visits closed without stopping farm work.',
+    es: 'La fase 2 no empieza hasta que la familia firma cada línea. Si falta una, las visitas siguen cerradas sin parar el trabajo de la granja.',
+    fa: 'فاز ۲ تا امضای خانواده پای همهٔ بندهای زیر شروع نمی‌شود. اگر یکی نرسد، بازدیدها بسته می‌ماند ولی کار مزرعه نمی‌ایستد.',
+  },
+} satisfies Record<string, Localized>;
+
+export const farmPhaseOneStats: { value: Localized; label: Localized }[] = [
+  { value: { en: '36', es: '36', fa: '۳۶' }, label: { en: 'equipment lines in six systems', es: 'partidas de equipo en seis sistemas', fa: 'قلم تجهیزات در شش سامانه' } },
+  { value: { en: '1,900 m²', es: '1.900 m²', fa: '۱۹۰۰ مترمربع' }, label: { en: 'planted in Phase 1: orchard and kitchen garden', es: 'plantados en la fase 1: huerto y huerta', fa: 'سطح کِشت‌شده در فاز اول: باغستان و باغچه' } },
+  { value: { en: '60 + 16', es: '60 + 16', fa: '۶۰ + ۱۶' }, label: { en: 'fruit trees and raised beds', es: 'árboles frutales y bancales', fa: 'درخت مثمر و کرت کاشته‌شده' } },
+  { value: { en: '4', es: '4', fa: '۴' }, label: { en: 'metered, automated drip zones', es: 'zonas de goteo automáticas y medidas', fa: 'ناحیهٔ آبیاری قطره‌ایِ خودکار با کنتور' } },
+];
+
+export const farmPhaseOneRules: FarmItem[] = [
+  { title: { en: 'Dry-season yield below the plan', es: 'Caudal de época seca por debajo del plan', fa: 'تأمین آب فصل خشک کمتر از برنامه' }, detail: { en: 'Plant up to 15% fewer orchard trees, or add a third tank before planting — never plant into a deficit.', es: 'Plantar hasta un 15% menos de frutales, o añadir un tercer depósito antes de plantar; nunca plantar en déficit.', fa: 'تا ۱۵٪ درختان باغستان کمتر کاشته می‌شود یا پیش از کاشت مخزن سومی اضافه می‌گردد — هرگز در کسری آب کاشت نمی‌کنیم.' } },
+  { title: { en: 'Water salinity above the crop limit', es: 'Salinidad del agua por encima del límite de los cultivos', fa: 'شوری آب بالاتر از حد تحمل محصول' }, detail: { en: 'Switch to salt-tolerant rootstocks and a leaching plan, or add a small reverse-osmosis unit before citrus goes in.', es: 'Pasar a patrones tolerantes a la sal y a un plan de lavado, o añadir una pequeña unidad de ósmosis inversa antes de plantar cítricos.', fa: 'به پایه‌های مقاوم به شوری و برنامهٔ آبشویی می‌رویم، یا پیش از کاشت مرکبات یک دستگاه اسمز معکوس کوچک اضافه می‌کنیم.' } },
+  { title: { en: 'Soil sodium, salinity or poor infiltration', es: 'Sodio, salinidad o mala infiltración del suelo', fa: 'سدیم، شوری یا نفوذپذیری ضعیف خاک' }, detail: { en: 'Apply gypsum or sulphur and organic amendment, then re-check infiltration before any bed is built.', es: 'Aplicar yeso o azufre y enmienda orgánica, y volver a medir la infiltración antes de construir bancales.', fa: 'گچ یا گوگرد و اصلاح‌کنندهٔ آلی می‌زنیم و نفوذپذیری را پیش از ساخت کرت‌ها دوباره می‌سنجیم.' } },
+  { title: { en: 'Access or emergency route not confirmed', es: 'Acceso o ruta de emergencia sin confirmar', fa: 'تأییدنشدن دسترسی یا مسیر اضطراری' }, detail: { en: 'Re-route the service track and keep trees out of the reserved corridor.', es: 'Desviar la pista de servicio y dejar los árboles fuera del pasillo reservado.', fa: 'مسیر خدماتی را تغییر می‌دهیم و درختان را از حریم رزروشده بیرون نگه می‌داریم.' } },
+  { title: { en: 'Contamination in soil or water results', es: 'Contaminación en los resultados de suelo o agua', fa: 'آلودگی در نتایج خاک یا آب' }, detail: { en: 'Stop; commission an independent retest and a remediation plan before any planting.', es: 'Parar; encargar un reanálisis independiente y un plan de remediación antes de plantar.', fa: 'کار متوقف می‌شود؛ پیش از هر کاشت، آزمون دوبارهٔ مستقل و برنامهٔ پاک‌سازی سفارش داده می‌شود.' } },
+];
+
+export const farmPhaseOneChecks: Localized[] = [
+  { en: 'Survey and levels signed; service route and setbacks fixed.', es: 'Levantamiento y niveles firmados; ruta de servicio y retranqueos fijados.', fa: 'نقشه‌برداری و تراز تأیید شده؛ مسیر خدمات و حریم‌ها مشخص شده.' },
+  { en: 'Soil and water tests filed; dry-season water budget signed and metered.', es: 'Análisis de suelo y agua archivados; presupuesto de agua de época seca firmado y medido.', fa: 'جواب آزمایش خاک و آب بایگانی شده؛ بودجهٔ آب فصل خشک امضا و اندازه‌گیری شده.' },
+  { en: '60 trees planted, staked and mulched; 16 beds sown in four-quarter rotation.', es: '60 árboles plantados, tutorados y acolchados; 16 bancales sembrados en rotación de cuatro cuadrantes.', fa: '۶۰ درخت کاشته، قیم‌زده و مالچ‌پوش شده؛ ۱۶ کرت با تناوب چهاربخشی کاشته شده.' },
+  { en: 'Four drip zones commissioned and leak-tested; every zone sub-metered.', es: 'Cuatro zonas de goteo en marcha y probadas sin fugas; cada zona con contador.', fa: 'چهار ناحیهٔ قطره‌ای راه‌اندازی و از نظر نشتی آزمایش شده؛ هر ناحیه کنتور جدا دارد.' },
+  { en: 'Compost station in use, first batch turned; irrigation and input records complete.', es: 'Compostera en uso y primer lote volteado; registros de riego e insumos al día.', fa: 'ایستگاه کمپوست در کار است و نخستین دسته برگردانده شده؛ دفترهای آبیاری و نهاده‌ها کامل است.' },
+  { en: 'Handwash, first-aid kit and staff-only signs in place; the family signs the gate.', es: 'Lavamanos, botiquín y carteles de solo personal colocados; la familia firma la puerta.', fa: 'شست‌وشوی دست، جعبهٔ کمک‌های اولیه و تابلوهای «فقط کارکنان» سرِ جاست؛ خانواده دروازه را امضا می‌کند.' },
 ];
 
 // Comparative design study: four farm models researched for this site.
@@ -201,4 +337,159 @@ export const farmPlayFeatures: (FarmItem & { id: string; x?: number; y?: number;
   { id: 'volleyball', planned: true, pictured: false,
     title: { en: 'Volleyball lawn', es: 'Pista de voleibol', fa: 'زمین والیبال' },
     detail: { en: 'A removable net on the open garden lawn beside the court. The final position depends on the survey and a noise review.', es: 'Red extraíble en el césped abierto junto a la pista. La ubicación final depende del levantamiento y del estudio de ruido.', fa: 'تور جمع‌شدنی روی چمن باز کنار زمین. جای نهایی پس از نقشه‌برداری و بررسی سروصدا مشخص می‌شود.' } },
+];
+
+// ── Phase 1 equipment schedule ────────────────────────────────────────────────
+// Thirty-six ordered lines, grouped in six systems. Quantities are indicative and
+// follow the survey, the soil and water tests, and the dry-season water budget.
+export type FarmEquipmentItem = { code: string; name: Localized; spec: Localized; qty: Localized };
+export type FarmEquipmentSystem = { id: string; letter: string; title: Localized; note: Localized; items: FarmEquipmentItem[] };
+
+export const farmPhaseOneSystems: FarmEquipmentSystem[] = [
+  {
+    id: 'water', letter: 'A',
+    title: { en: 'Water capture & storage', es: 'Captación y almacenamiento de agua', fa: 'جمع‌آوری و ذخیرهٔ آب' },
+    note: { en: 'Sized from the dry-season water budget — confirm tank volume after the water test.', es: 'Dimensionado según el presupuesto de agua de época seca; confirmar el volumen tras el análisis del agua.', fa: 'به‌اندازهٔ بودجهٔ آب فصل خشک؛ حجم مخزن پس از آزمایش آب نهایی می‌شود.' },
+    items: [
+      { code: 'A1', name: { en: 'Roof harvest kit', es: 'Equipo de recogida de cubierta', fa: 'کیت جمع‌آوری از بام' }, spec: { en: 'Gutter adapter, leaf screen and first-flush diverter on two roof faces', es: 'Adaptador de canalón, filtro de hojas y desvío de primeros lavados en dos faldones', fa: 'مبدل ناودان، توری برگ‌گیر و مسیر انحراف شست‌وشوی اولیه روی دو طرف بام' }, qty: { en: '2 sets', es: '2 juegos', fa: '۲ دست' } },
+      { code: 'A2', name: { en: 'Storage tanks', es: 'Depósitos de almacenamiento', fa: 'مخازن ذخیره' }, spec: { en: '10 m³ UV-stable tanks on a gravel plinth, screened and locked', es: 'Depósitos de 10 m³ resistentes al UV sobre base de grava, cerrados con llave', fa: 'مخزن ۱۰ مترمکعبی مقاوم به آفتاب روی بستر شنی، محصور و قفل‌دار' }, qty: { en: '2', es: '2', fa: '۲ عدد' } },
+      { code: 'A3', name: { en: 'Pump & pressure set', es: 'Equipo de bombeo y presión', fa: 'پمپ و ست فشار' }, spec: { en: '0.75 kW submersible pump, 24 L pressure vessel, float switch', es: 'Bomba sumergible de 0,75 kW, calderín de 24 L, interruptor de boya', fa: 'پمپ شناور ۰٫۷۵ کیلووات، مخزن تحت‌فشار ۲۴ لیتری، کلید شناور' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+      { code: 'A4', name: { en: 'Filtration & fertigation', es: 'Filtración y fertirriego', fa: 'فیلتراسیون و کودآبیاری' }, spec: { en: 'Disk filter, 1" venturi injector, non-return valve', es: 'Filtro de discos, inyector venturi de 1", válvula antirretorno', fa: 'فیلتر دیسکی، تزریق‌کنندهٔ ونتوری ۱ اینچ، شیر یک‌طرفه' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+      { code: 'A5', name: { en: 'Master & sub-meters', es: 'Contador general y secundarios', fa: 'کنتور اصلی و کنتورهای فرعی' }, spec: { en: 'Pulse-output master meter plus separate orchard and garden sub-meters', es: 'Contador general con salida de impulsos y contadores aparte para huerto y huerta', fa: 'کنتور اصلی با خروجی پالس، به‌همراه کنتور مجزای باغستان و باغچه' }, qty: { en: '3', es: '3', fa: '۳ عدد' } },
+    ],
+  },
+  {
+    id: 'irrigation', letter: 'B',
+    title: { en: 'Drip irrigation', es: 'Riego por goteo', fa: 'آبیاری قطره‌ای' },
+    note: { en: 'Four zones: orchard, garden quarters, nursery and one reserve line for Phase 2 planting.', es: 'Cuatro zonas: huerto, cuadrantes de la huerta, semillero y una línea de reserva para la plantación de la fase 2.', fa: 'چهار ناحیه: باغستان، بخش‌های باغچه، خزانه و یک خط ذخیره برای کاشت فاز ۲.' },
+    items: [
+      { code: 'B1', name: { en: 'Zone controller & valves', es: 'Programador y válvulas de zona', fa: 'کنترلر و شیرهای ناحیه' }, spec: { en: 'Four-station controller with rain sensor, 4 × 1" solenoid valves, one valve box', es: 'Programador de cuatro estaciones con sensor de lluvia, 4 electroválvulas de 1" y arqueta', fa: 'کنترلر چهار ایستگاهه با حسگر باران، ۴ شیر برقی ۱ اینچ و یک حوضچهٔ شیر' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+      { code: 'B2', name: { en: 'Mainline pipe', es: 'Tubería principal', fa: 'لولهٔ اصلی' }, spec: { en: 'HDPE Ø32 and Ø25 mm, bedded 40 cm deep', es: 'HDPE de 32 y 25 mm, enterrada a 40 cm', fa: 'پلی‌اتیلن Ø۳۲ و Ø۲۵ میلی‌متر، در عمق ۴۰ سانتی‌متری' }, qty: { en: '≈200 m', es: '≈200 m', fa: '≈۲۰۰ متر' } },
+      { code: 'B3', name: { en: 'Orchard drip line', es: 'Línea de goteo del huerto', fa: 'خط قطره‌ای باغستان' }, spec: { en: 'Ø16 mm pressure-compensating line, two emitters per tree, rows at 5 m', es: 'Línea autocompensante de 16 mm, dos goteros por árbol, calles a 5 m', fa: 'خط ۱۶ میلی‌متری با قطره‌چکان‌های جبران‌کنندهٔ فشار، دو قطره‌چکان برای هر درخت، ردیف‌ها با فاصلهٔ ۵ متر' }, qty: { en: '600 m', es: '600 m', fa: '۶۰۰ متر' } },
+      { code: 'B4', name: { en: 'Garden dripper line', es: 'Línea de goteo de la huerta', fa: 'خط قطره‌ای باغچه' }, spec: { en: 'Ø8 mm line serving the 16 beds and the nursery bench', es: 'Línea de 8 mm para los 16 bancales y la mesa del semillero', fa: 'خط ۸ میلی‌متری برای ۱۶ کرت و میز خزانه' }, qty: { en: '350 m', es: '350 m', fa: '۳۵۰ متر' } },
+      { code: 'B5', name: { en: 'Fittings & stakes', es: 'Racores y estacas', fa: 'اتصالات و میخ‌ها' }, spec: { en: 'Elbows, tees, end caps, flush valves and 300 line stakes', es: 'Codos, tes, tapones, válvulas de purga y 300 estacas', fa: 'زانو، سه‌راهی، درپوش، شیر تخلیه و ۳۰۰ میخ نگه‌دارنده' }, qty: { en: '1 kit', es: '1 lote', fa: '۱ بسته' } },
+      { code: 'B6', name: { en: 'Pressure gauges', es: 'Manómetros', fa: 'فشارسنج‌ها' }, spec: { en: 'One at the manifold and one at the end of each zone', es: 'Uno en el colector y uno al final de cada zona', fa: 'یکی روی کلکتور و یکی در انتهای هر ناحیه' }, qty: { en: '5', es: '5', fa: '۵ عدد' } },
+    ],
+  },
+  {
+    id: 'soil', letter: 'C',
+    title: { en: 'Soil, compost & ground prep', es: 'Suelo, compost y preparación', fa: 'خاک، کمپوست و آماده‌سازی' },
+    note: { en: 'No planting before the lab results are in; amendments are ordered from the numbers, not from habit.', es: 'Sin plantar hasta tener los análisis; las enmiendas se piden según los números, no por costumbre.', fa: 'تا آمدن جواب آزمایش‌ها کاشتی انجام نمی‌شود؛ اصلاح‌کننده‌ها بر اساس عدد سفارش داده می‌شوند، نه عادت.' },
+    items: [
+      { code: 'C1', name: { en: 'Soil & water lab tests', es: 'Análisis de suelo y agua', fa: 'آزمایش خاک و آب' }, spec: { en: 'Three composite soil samples (0–30 and 30–60 cm) and one water sample', es: 'Tres muestras compuestas de suelo (0–30 y 30–60 cm) y una de agua', fa: 'سه نمونهٔ مرکب خاک (۰ تا ۳۰ و ۳۰ تا ۶۰ سانتی‌متر) و یک نمونهٔ آب' }, qty: { en: '4 tests', es: '4 análisis', fa: '۴ آزمایش' } },
+      { code: 'C2', name: { en: 'Three-bay compost station', es: 'Compostera de tres módulos', fa: 'ایستگاه کمپوست سه‌حجره‌ای' }, spec: { en: 'Pallet bays of 1.2 m³ on compacted gravel, thermometer and aerator', es: 'Módulos de palé de 1,2 m³ sobre grava compactada, termómetro y aireador', fa: 'حجره‌های پالتی ۱٫۲ مترمکعبی روی شن کوبیده، دماسنج و هواده' }, qty: { en: '1 station', es: '1 estación', fa: '۱ ایستگاه' } },
+      { code: 'C3', name: { en: 'Compost, manure & mulch', es: 'Compost, estiércol y acolchado', fa: 'کمپوست، کود دامی و مالچ' }, spec: { en: 'Imported compost or aged manure 8 m³; straw mulch 12 m³', es: 'Compost o estiércol maduro comprado 8 m³; acolchado de paja 12 m³', fa: 'کمپوست یا کود دامی پوسیدهٔ خریداری‌شده ۸ مترمکعب؛ مالچ کاهی ۱۲ مترمکعب' }, qty: { en: '20 m³', es: '20 m³', fa: '۲۰ مترمکعب' } },
+      { code: 'C4', name: { en: 'Cover crop seed', es: 'Semilla de abono verde', fa: 'بذر کشت پوششی' }, spec: { en: 'Clover–vetch mix for orchard alleys and empty beds', es: 'Mezcla de trébol y veza para calles del huerto y bancales vacíos', fa: 'مخلوط شبدر و ماشک برای میان‌ردیف‌های باغستان و کرت‌های خالی' }, qty: { en: '1,200 m²', es: '1.200 m²', fa: '۱۲۰۰ مترمربع' } },
+      { code: 'C5', name: { en: 'Soil hand tools', es: 'Herramientas de suelo', fa: 'ابزار دستی خاک' }, spec: { en: 'Broadforks, wheelbarrows and soil rakes', es: 'Bieldos, carretillas y rastrillos de suelo', fa: 'بیلچهٔ چهارشاخه (برادفورک)، فرغون و شن‌کش' }, qty: { en: '2 each', es: '2 de cada', fa: 'هر کدام ۲' } },
+    ],
+  },
+  {
+    id: 'planting', letter: 'D',
+    title: { en: 'Planting stock & beds', es: 'Material vegetal y bancales', fa: 'نهال و کرت‌ها' },
+    note: { en: 'Species mix chosen for dry-climate resilience — swap only on the soil and water results.', es: 'Mezcla de especies elegida por su resistencia al clima seco; cambiar solo según los resultados de suelo y agua.', fa: 'ترکیب گونه‌ها برای تاب‌آوری در اقلیم کم‌آب انتخاب شده — تغییر تنها بر پایهٔ نتایج خاک و آب.' },
+    items: [
+      { code: 'D1', name: { en: 'Orchard trees', es: 'Árboles frutales', fa: 'درختان باغستان' }, spec: { en: 'Pomegranate 18, fig 14, olive 12, citrus 10, quince 6 — grafted, 2–3 years', es: 'Granado 18, higuera 14, olivo 12, cítricos 10, membrillo 6 — injertados, 2–3 años', fa: 'انار ۱۸، انجیر ۱۴، زیتون ۱۲، مرکبات ۱۰، به ۶ — پیوندی، ۲ تا ۳ ساله' }, qty: { en: '60 trees', es: '60 árboles', fa: '۶۰ اصله' } },
+      { code: 'D2', name: { en: 'Stakes, guards & ties', es: 'Tutores, protectores y ataduras', fa: 'قیم، محافظ و بند' }, spec: { en: 'One stake, tree guard and soft tie set per tree', es: 'Un tutor, protector y atadura blanda por árbol', fa: 'برای هر درخت یک قیم، محافظ و بند نرم' }, qty: { en: '60 sets', es: '60 juegos', fa: '۶۰ دست' } },
+      { code: 'D3', name: { en: 'Pollinator strips', es: 'Franjas para polinizadores', fa: 'نوارهای گرده‌افشان' }, spec: { en: 'Three 40 m strips of native forb seed and four bee hotels', es: 'Tres franjas de 40 m de herbáceas nativas y cuatro hoteles de abejas', fa: 'سه نوار ۴۰ متری از بذر گیاهان بومی و چهار هتل زنبور' }, qty: { en: '120 m² + 4', es: '120 m² + 4', fa: '۱۲۰ مترمربع + ۴' } },
+      { code: 'D4', name: { en: 'Raised beds', es: 'Bancales elevados', fa: 'کرت‌های مرتفع' }, spec: { en: '16 beds of 1.2 × 6 m, four per quarter, filled with topsoil–compost mix', es: '16 bancales de 1,2 × 6 m, cuatro por cuadrante, con mezcla de tierra y compost', fa: '۱۶ کرت ۱٫۲ در ۶ متر، چهار عدد در هر بخش، پرشده با مخلوط خاک سطحی و کمپوست' }, qty: { en: '16 beds', es: '16 bancales', fa: '۱۶ کرت' } },
+      { code: 'D5', name: { en: 'Shade nursery', es: 'Semillero de sombra', fa: 'خزانهٔ سایه‌دار' }, spec: { en: '3 × 4 m shade-net house, bench, 40 seedling trays and labels', es: 'Umbráculo de 3 × 4 m con malla, mesa, 40 bandejas y etiquetas', fa: 'خانهٔ تور سایه ۳ در ۴ متر، میز کار، ۴۰ سینی بذر و برچسب' }, qty: { en: '1', es: '1', fa: '۱' } },
+      { code: 'D6', name: { en: 'Seed & seedlings', es: 'Semillas y planteles', fa: 'بذر و نشا' }, spec: { en: 'Four-season rotation for 700 m²: herbs, greens, roots and legumes', es: 'Rotación de cuatro estaciones para 700 m²: aromáticas, hojas, raíces y legumbres', fa: 'تناوب چهارفصلی برای ۷۰۰ مترمربع: گیاهان معطر، سبزی برگی، ریشه‌ای و حبوبات' }, qty: { en: '1 year', es: '1 año', fa: 'یک سال' } },
+      { code: 'D7', name: { en: 'Windbreak & screen planting', es: 'Cortavientos y pantalla vegetal', fa: 'بادشکن و دیوار سبز' }, spec: { en: '22 cypress and 180 m of native hedge along the working boundaries', es: '22 cipreses y 180 m de seto autóctono en los linderos de trabajo', fa: '۲۲ سرو و ۱۸۰ متر پرچین بومی در مرزهای بخش کاری' }, qty: { en: '22 + 180 m', es: '22 + 180 m', fa: '۲۲ + ۱۸۰ متر' } },
+    ],
+  },
+  {
+    id: 'tools', letter: 'E',
+    title: { en: 'Tools, workshop & harvest', es: 'Herramientas, taller y cosecha', fa: 'ابزار، کارگاه و برداشت' },
+    note: { en: 'Kept in the existing workshop, in a locked cage away from the future guest route.', es: 'Guardado en el taller existente, en una jaula con llave fuera de la futura ruta de visitantes.', fa: 'در کارگاه موجود و در قفسه‌ای قفل‌دار، دور از مسیر آیندهٔ مهمانان نگهداری می‌شود.' },
+    items: [
+      { code: 'E1', name: { en: 'Lockable tool store', es: 'Almacén de herramientas con llave', fa: 'انبار قفل‌دار ابزار' }, spec: { en: 'Two shelving bays and a lockable chemical cabinet inside the existing workshop', es: 'Dos estanterías y armario de fitosanitarios con llave dentro del taller existente', fa: 'دو قفسه و کابینت قفل‌دار سموم درون کارگاه موجود' }, qty: { en: '2 bays', es: '2 módulos', fa: '۲ قفسه' } },
+      { code: 'E2', name: { en: 'Hand tools', es: 'Herramientas de mano', fa: 'ابزار دستی' }, spec: { en: 'Spades 4, forks 2, hoes 4, rakes 2, secateurs 4, loppers 2, saws 2', es: 'Palas 4, horcas 2, azadas 4, rastrillos 2, tijeras 4, cizallas 2, sierras 2', fa: 'بیل ۴، چنگک ۲، کج‌بیل ۴، شن‌کش ۲، قیچی باغبانی ۴، قیچی بلند ۲، اره ۲' }, qty: { en: '20 pieces', es: '20 piezas', fa: '۲۰ عدد' } },
+      { code: 'E3', name: { en: 'Trimmer & hedge shears', es: 'Desbrozadora y cortasetos', fa: 'علف‌زن و چدارزن' }, spec: { en: 'Battery string trimmer and hedge shears with two batteries and a charger', es: 'Desbrozadora de hilo y cortasetos a batería con dos baterías y cargador', fa: 'علف‌زن سیمی و چدارزن باتری‌دار با دو باتری و شارژر' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+      { code: 'E4', name: { en: 'Knapsack sprayer', es: 'Mochila pulverizadora', fa: 'سمپاش پشتی' }, spec: { en: '15 L sprayer with measuring jugs, labelled and kept locked', es: 'Pulverizador de 15 L con jarras medidoras, etiquetado y bajo llave', fa: 'سمپاش ۱۵ لیتری با پیمانه‌های اندازه‌گیری، برچسب‌دار و قفل‌شده' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+      { code: 'E5', name: { en: 'Harvest kit', es: 'Equipo de cosecha', fa: 'کیت برداشت' }, spec: { en: '20 vented crates, 6 harvest knives, scales and shade covers', es: '20 cajas ventiladas, 6 cuchillos de cosecha, báscula y fundas de sombra', fa: '۲۰ جعبهٔ تهویه‌دار، ۶ چاقوی برداشت، ترازو و پوشش سایه' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+      { code: 'E6', name: { en: 'Potting bench & hoses', es: 'Mesa de trasplante y mangueras', fa: 'میز نشاکاری و شلنگ‌ها' }, spec: { en: 'One potting bench, two 25 m hoses and four watering cans', es: 'Una mesa de trasplante, dos mangueras de 25 m y cuatro regaderas', fa: 'یک میز نشاکاری، دو شلنگ ۲۵ متری و چهار آبپاش دستی' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+    ],
+  },
+  {
+    id: 'site', letter: 'F',
+    title: { en: 'Access, hygiene & monitoring', es: 'Acceso, higiene y seguimiento', fa: 'دسترسی، بهداشت و پایش' },
+    note: { en: 'No guest facilities in Phase 1 — this is the minimum to work safely and prove the numbers.', es: 'Sin instalaciones para visitantes en la fase 1: es el mínimo para trabajar con seguridad y demostrar los números.', fa: 'در فاز اول هیچ تأسیسات مهمانی ساخته نمی‌شود — این کمترین چیزی است که برای کار ایمن و اثبات اعداد لازم است.' },
+    items: [
+      { code: 'F1', name: { en: 'Service track', es: 'Pista de servicio', fa: 'مسیر خدماتی' }, spec: { en: '1.2 m stabilised gravel track from the temporary service gate to the water, hub and garden', es: 'Pista de grava estabilizada de 1,2 m desde el portón temporal de servicio al agua, el núcleo y la huerta', fa: 'مسیر ۱٫۲ متری شنیِ تثبیت‌شده از دروازهٔ موقت خدمات تا آب، مرکز کارگاه و باغچه' }, qty: { en: '≈320 m', es: '≈320 m', fa: '≈۳۲۰ متر' } },
+      { code: 'F2', name: { en: 'Enclosure fence', es: 'Valla del recinto', fa: 'نردهٔ محوطه' }, spec: { en: '1.2 m weld-mesh around the nursery and compost, with one lockable gate', es: 'Malla electrosoldada de 1,2 m en torno al semillero y el compost, con portón con llave', fa: 'توری جوشی ۱٫۲ متری دور خزانه و کمپوست، با یک دروازهٔ قفل‌دار' }, qty: { en: '90 m', es: '90 m', fa: '۹۰ متر' } },
+      { code: 'F3', name: { en: 'Handwash point', es: 'Lavamanos', fa: 'محل شست‌وشوی دست' }, spec: { en: '100 L tank, foot pump, soap and towel holder, greywater bed', es: 'Depósito de 100 L, bomba de pie, jabón y toallero, lecho de aguas grises', fa: 'مخزن ۱۰۰ لیتری، پمپ پایی، صابون و حوله‌گیر، بستر پساب خاکستری' }, qty: { en: '1', es: '1', fa: '۱' } },
+      { code: 'F4', name: { en: 'Safety kit', es: 'Equipo de seguridad', fa: 'کیت ایمنی' }, spec: { en: 'Two first-aid kits, two fire extinguishers, safety signs and three “staff only” signs', es: 'Dos botiquines, dos extintores, señales de seguridad y tres carteles de «solo personal»', fa: 'دو جعبهٔ کمک‌های اولیه، دو کپسول آتش‌نشانی، تابلوهای ایمنی و سه تابلوی «فقط کارکنان»' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+      { code: 'F5', name: { en: 'Weather & soil monitoring', es: 'Control meteorológico y de suelo', fa: 'پایش هوا و خاک' }, spec: { en: 'Rain and temperature station, two soil-moisture probes, handheld pH/EC meter', es: 'Estación de lluvia y temperatura, dos sondas de humedad de suelo y medidor portátil de pH/CE', fa: 'ایستگاه باران و دما، دو کاوشگر رطوبت خاک، pH/ECسنج دستی' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+      { code: 'F6', name: { en: 'Labels & site board', es: 'Etiquetas y panel de parcela', fa: 'برچسب‌ها و تابلوی زمین' }, spec: { en: '30 plant labels, one site board and three boundary markers', es: '30 etiquetas de planta, un panel de parcela y tres mojones', fa: '۳۰ برچسب گیاه، یک تابلوی زمین و سه نشانهٔ مرزی' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+      { code: 'F7', name: { en: 'Records', es: 'Registros', fa: 'دفترچه‌ها و سوابق' }, spec: { en: 'Irrigation log, input ledger and tree register, started on day one', es: 'Libro de riego, registro de insumos y libro de árboles, desde el primer día', fa: 'دفتر آبیاری، دفتر نهاده‌ها و شناسنامهٔ درختان، از روز اول' }, qty: { en: '1 set', es: '1 juego', fa: '۱ دست' } },
+    ],
+  },
+];
+
+export const farmPhaseOneItemCount = farmPhaseOneSystems.reduce((total, system) => total + system.items.length, 0);
+
+// Labels for the Phase 1 scaled drawing (SVG component reads only from here).
+export const farmPhaseOneDrawingCopy: {
+  orchard: Localized; orchardSub: Localized; garden: Localized; gardenSub: Localized;
+  waterCourt: Localized; waterLine1: Localized; waterLine2: Localized;
+  hub: Localized; workshop: Localized; workshopNote: Localized; nursery: Localized; compost: Localized; tools: Localized; weather: Localized;
+  track: Localized; gate: Localized; arrival: Localized; arrivalSub: Localized; hens: Localized; hensSub: Localized;
+  fire: Localized; fireSub: Localized; p3Title: Localized; p3Lines: Localized[];
+  notSurvey: Localized; north: Localized; dimX: Localized; dimY: Localized; area: Localized; scaleUnit: Localized;
+} = {
+  orchard: { en: 'Orchard · 1,200 m²', es: 'Huerto · 1.200 m²', fa: 'باغستان · ۱۲۰۰ م²' },
+  orchardSub: { en: '60 trees · 6 rows of 10 · drip line + pollinator strips', es: '60 árboles · 6 filas de 10 · goteo y franjas de polinizadores', fa: '۶۰ درخت · ۶ ردیف ده‌تایی · قطره‌ای و نوار گرده‌افشان' },
+  garden: { en: 'Four-quarter kitchen garden · 700 m²', es: 'Huerta de cuatro cuadrantes · 700 m²', fa: 'باغچهٔ چهاربخشی · ۷۰۰ م²' },
+  gardenSub: { en: '16 beds · watering channel · picking path', es: '16 bancales · canal de riego · senda de recolección', fa: '۱۶ کرت · جویچهٔ آب · مسیر برداشت' },
+  waterCourt: { en: 'Water court', es: 'Patio del agua', fa: 'حیاط آب' },
+  waterLine1: { en: 'Phase 1: tanks, pump, filter', es: 'Fase 1: depósitos, bomba, filtro', fa: 'فاز ۱: مخزن، پمپ، فیلتر' },
+  waterLine2: { en: 'Phase 3: pond & pergola', es: 'Fase 3: estanque y pérgola', fa: 'فاز ۳: حوضچه و پرگولا' },
+  hub: { en: 'Staff hub', es: 'Núcleo de personal', fa: 'مرکز کارکنان' },
+  workshop: { en: 'Workshop', es: 'Taller', fa: 'کارگاه' },
+  workshopNote: { en: '(existing)', es: '(existente)', fa: '(موجود)' },
+  nursery: { en: 'Nursery', es: 'Semillero', fa: 'خزانه' },
+  compost: { en: 'Compost', es: 'Compost', fa: 'کمپوست' },
+  tools: { en: 'Tools', es: 'Herramientas', fa: 'ابزار' },
+  weather: { en: 'Weather', es: 'Meteo', fa: 'هوا' },
+  track: { en: 'Service track · Phase 1', es: 'Pista de servicio · fase 1', fa: 'مسیر خدماتی · فاز ۱' },
+  gate: { en: 'Service gate (temp.)', es: 'Portón de servicio (temp.)', fa: 'دروازهٔ خدمات (موقت)' },
+  arrival: { en: 'Arrival court · 300 m²', es: 'Patio de llegada · 300 m²', fa: 'حیاط ورودی · ۳۰۰ م²' },
+  arrivalSub: { en: 'PHASE 2', es: 'FASE 2', fa: 'فاز ۲' },
+  hens: { en: 'Poultry · 300 m²', es: 'Aves · 300 m²', fa: 'ماکیان · ۳۰۰ م²' },
+  hensSub: { en: 'PHASE 2', es: 'FASE 2', fa: 'فاز ۲' },
+  fire: { en: 'Fire courtyard', es: 'Patio del fuego', fa: 'حیاط آتشدان' },
+  fireSub: { en: 'Phase 3', es: 'Fase 3', fa: 'فاز ۳' },
+  p3Title: { en: 'PHASE 3 · ONLY IF APPROVED', es: 'FASE 3 · SOLO CON APROBACIÓN', fa: 'فاز ۳ · فقط با تأیید' },
+  p3Lines: [
+    { en: 'Table pavilion & open kitchen', es: 'Pabellón de la mesa y cocina abierta', fa: 'پاویون سفره و آشپزخانهٔ باز' },
+    { en: 'Plunge pool · fire courtyard', es: 'Piscina · patio del fuego', fa: 'استخر کوچک · حیاط آتشدان' },
+    { en: 'Play garden: padel · hedge maze', es: 'Jardín de juego: pádel · laberinto', fa: 'باغ بازی: پدل · هزارتوی پرچین' },
+    { en: 'Competition boulder · volleyball', es: 'Roca de competición · voleibol', fa: 'صخرهٔ مسابقه‌ای · والیبال' },
+    { en: 'Water-court pond & pergola', es: 'Estanque y pérgola del patio del agua', fa: 'حوضچه و پرگولای حیاط آب' },
+  ],
+  notSurvey: { en: 'Indicative layout — not a survey', es: 'Trazado orientativo, no es un levantamiento', fa: 'چیدمان پیشنهادی — نقشه‌برداری نیست' },
+  north: { en: 'N', es: 'N', fa: 'ش' },
+  dimX: { en: '100 m', es: '100 m', fa: '۱۰۰ متر' },
+  dimY: { en: '50 m', es: '50 m', fa: '۵۰ متر' },
+  area: { en: '5,000 m² · 0.5 ha site', es: 'Parcela de 5.000 m² · 0,5 ha', fa: 'زمین ۵۰۰۰ م² · نیم هکتار' },
+  scaleUnit: { en: 'm', es: 'm', fa: 'متر' },
+};
+
+// Numbered callouts on the Phase 1 drawing, each tied back to the schedule.
+export const farmPhaseOneCallouts: { id: number; ref: string; label: Localized }[] = [
+  { id: 1, ref: 'A2', label: { en: 'Two 10 m³ storage tanks', es: 'Dos depósitos de 10 m³', fa: 'دو مخزن ۱۰ مترمکعبی' } },
+  { id: 2, ref: 'A3–A4', label: { en: 'Pump, filter & fertigation', es: 'Bomba, filtro y fertirriego', fa: 'پمپ، فیلتر و کودآبیاری' } },
+  { id: 3, ref: 'A5 · B1', label: { en: 'Valve manifold & meters', es: 'Colector de válvulas y contadores', fa: 'کلکتور شیر و کنتورها' } },
+  { id: 4, ref: 'B3', label: { en: 'Orchard drip line', es: 'Línea de goteo del huerto', fa: 'خط قطره‌ای باغستان' } },
+  { id: 5, ref: 'B4 · D4', label: { en: 'Beds, channel & dripper line', es: 'Bancales, canal y línea de goteo', fa: 'کرت‌ها، جویچه و خط قطره‌ای' } },
+  { id: 6, ref: 'D3', label: { en: 'Pollinator strip', es: 'Franja de polinizadores', fa: 'نوار گرده‌افشان' } },
+  { id: 7, ref: 'D5', label: { en: 'Shade nursery', es: 'Semillero de sombra', fa: 'خزانهٔ سایه‌دار' } },
+  { id: 8, ref: 'C2', label: { en: 'Three-bay compost station', es: 'Compostera de tres módulos', fa: 'ایستگاه کمپوست سه‌حجره‌ای' } },
+  { id: 9, ref: 'E1 · E5', label: { en: 'Tool store & harvest kit', es: 'Almacén de herramientas y cosecha', fa: 'انبار ابزار و کیت برداشت' } },
+  { id: 10, ref: 'F3', label: { en: 'Handwash point', es: 'Lavamanos', fa: 'محل شست‌وشوی دست' } },
+  { id: 11, ref: 'F1', label: { en: 'Service track', es: 'Pista de servicio', fa: 'مسیر خدماتی' } },
+  { id: 12, ref: 'F5', label: { en: 'Weather & soil monitoring', es: 'Control de tiempo y suelo', fa: 'پایش هوا و خاک' } },
+  { id: 13, ref: 'Phase 2', label: { en: 'Arrival court — not in Phase 1', es: 'Patio de llegada — fuera de la fase 1', fa: 'حیاط ورودی — در فاز اول نیست' } },
+  { id: 14, ref: 'Phase 2', label: { en: 'Poultry orchard — not in Phase 1', es: 'Huerto de aves — fuera de la fase 1', fa: 'باغ ماکیان — در فاز اول نیست' } },
+  { id: 15, ref: 'Phase 3', label: { en: 'Pavilion, pool, play garden & fire court — only if approved', es: 'Pabellón, piscina, jardín de juego y fogón — solo con aprobación', fa: 'پاویون، استخر، باغ بازی و آتشدان — فقط با تأیید' } },
 ];
