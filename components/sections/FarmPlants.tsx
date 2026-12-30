@@ -1,12 +1,11 @@
 import Image from 'next/image';
-import { aloeSteps, gardenQuarters, orchardMix, plantsCopy as copy } from '@/src/pages/farm-plants.content';
+import { aloeSteps, gardenQuarters, plantsCopy as copy } from '@/src/pages/farm-plants.content';
+import { orchardGroups, orchardTreeCount } from '@/src/pages/farm-orchard.content';
 import type { Locale } from '@/types';
-
-const orchardColors = ['bg-[#864735]', 'bg-[#526247]', 'bg-[#718052]', 'bg-[#c69644]', 'bg-[#b57c68]'];
 
 export default function FarmPlants({ locale }: { locale: Locale }) {
   const number = new Intl.NumberFormat(locale);
-  const total = orchardMix.reduce((sum, tree) => sum + tree.count, 0);
+  const percent = new Intl.NumberFormat(locale, { style: 'percent' });
 
   return (
     <section id="farm-plants" aria-labelledby="farm-plants-title" className="scroll-mt-28 border-y border-soul/10 bg-[#f0ede3] py-16 lg:py-24">
@@ -36,16 +35,26 @@ export default function FarmPlants({ locale }: { locale: Locale }) {
               <h3 className="mb-3 max-w-none font-display text-3xl font-light">{copy.orchardTitle[locale]}</h3>
               <p className="mb-5 text-sm leading-relaxed text-soul/80">{copy.orchardNote[locale]}</p>
               <div aria-hidden="true" className="mb-4 flex h-4 gap-0.5 overflow-hidden rounded-full">
-                {orchardMix.map(({ id, count }, index) => <span key={id} className={orchardColors[index]} style={{ width: `${count / total * 100}%` }} />)}
+                {orchardGroups.map(({ id, color, count }) => <span key={id} className={color} style={{ flex: count }} />)}
               </div>
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {orchardMix.map(({ id, count, name }, index) => (
-                  <li key={id} className="flex items-center gap-2 text-sm">
-                    <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${orchardColors[index]}`} />
-                    <span>{name[locale]} <bdi className="font-semibold tabular-nums">{number.format(count)}</bdi></span>
-                  </li>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {orchardGroups.map(({ id, color, title, count, trees }) => (
+                  <section key={id} aria-labelledby={`orchard-group-${id}`} className="rounded-lg border border-soul/15 p-3">
+                    <h4 id={`orchard-group-${id}`} className="mb-1 flex items-center gap-2 text-sm font-semibold">
+                      <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${color}`} />
+                      {title[locale]}
+                    </h4>
+                    <p className="mb-2 text-sm text-soul/80"><bdi>{number.format(count)} / {number.format(orchardTreeCount)}</bdi> · <bdi>{percent.format(count / orchardTreeCount)}</bdi></p>
+                    <ul className="divide-y divide-soul/10">
+                      {trees.map((tree) => (
+                        <li key={tree.id} className="flex justify-between gap-2 py-1 text-sm">
+                          <span>{tree.name[locale]}</span><bdi className="font-semibold tabular-nums">{number.format(tree.count)}</bdi>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </ul>
+              </div>
             </div>
           </article>
 

@@ -7,7 +7,7 @@
 | Zone | Area | What belongs there |
 | --- | ---: | --- |
 | Arrival court & welcome gate | 300 m² | Shaded forecourt inside the guest gate (Andalusian patio): drop-off, level path, handwashing point, welcome board with the day's map |
-| Orchard sanctuary | 1,200 m² | Walked-through pomegranate, fig, olive and citrus orchard with drip irrigation, mulched paths and pollinator strips |
+| Orchard sanctuary | 1,200 m² | Walkable orchard with 60 proposed trees, mostly citrus, plus drip irrigation, mulched paths and pollinator strips |
 | Four-quarter kitchen garden | 700 m² | Chaharbagh layout in a French potager style: four planted quarters around a small watering channel, rotation, seed nursery, picking path |
 | Farm-table pavilion & open kitchen | 500 m² | Long shared table under a pergola (Italian agriturismo table + Persian eyvan), open kitchen, tasting counter, accessible toilets, covered workshop/movement space |
 | Poultry orchard & egg station | 300 m² | Free-range poultry rotating under orchard trees, secure poultry house, staff-only runs, covered egg-handling and handwashing point, viewing window for educational visits |
@@ -71,7 +71,7 @@ The build is split into three phases, each with a written gate that must be met 
 The homepage section `#farm-plants` zooms into the existing Phase 1 nursery, orchard and four-quarter garden. It does not change the land budget, equipment schedule, or phase gates.
 
 - **Aloe vera (proposed trial):** a few labelled, movable pots in a sunny, sheltered spot beside the planned nursery, with a free-draining medium and separate hand watering when dry. Acclimatize gradually to sun and protect from frost. Log water use, offset growth, cold damage and rot; decide whether to expand only after observing performance through hot and cold conditions. The trial is for propagation and display, not food service or gel processing.
-- **Orchard (D1):** 18 pomegranate, 14 fig, 12 olive, 10 citrus and 6 quince trees; review cultivars and rootstocks after the climate, water and soil checks.
+- **Orchard (D1):** 33 citrus (12 orange, 8 mandarin, 7 lemon, 4 bitter orange, 2 grapefruit) and 27 other trees (6 pomegranate, 4 fig, 3 olive, 3 quince, 3 sweet cherry, 3 sour cherry, 2 apple, 2 pear, 1 hawthorn). Check local frost risk, winter chill and pollination needs alongside water and soil before ordering. Tree locations on the schematic do not assign species to individual spots. Available illustrations do not identify individual fruit species.
 - **Kitchen garden (D3/D4/D6):** the 16 raised beds are shown as four groups of four. Leaf crops, roots, legumes and culinary herbs illustrate one rotation, not fixed locations or calendar dates. Pollinator strips use flowering species selected for the local site.
 
 Both images reuse concept renders; neither documents what is planted nor identifies individual plants.
@@ -130,7 +130,7 @@ Quantities are indicative and confirmed after the survey, the soil and water tes
 
 | Code | Item | Specification | Qty |
 | --- | --- | --- | --- |
-| D1 | Orchard trees | Pomegranate 18, fig 14, olive 12, citrus 10, quince 6 — grafted, 2–3 years | 60 trees |
+| D1 | Orchard trees | 33 citrus and 27 other fruit trees; see the planting journal for the species breakdown | 60 trees |
 | D2 | Stakes, guards & ties | One stake, tree guard and soft tie set per tree | 60 sets |
 | D3 | Pollinator strips | Three 40 m strips of native forb seed and four bee hotels | 120 m² + 4 |
 | D4 | Raised beds | 16 beds of 1.2 × 6 m, four per quarter, topsoil–compost mix | 16 beds |
