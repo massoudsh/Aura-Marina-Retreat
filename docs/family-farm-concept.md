@@ -66,6 +66,16 @@ The build is split into three phases, each with a written gate that must be met 
 | 2 · Arrival court, poultry & small day visits | Only after the first dry summer, months 12–24 | Next | Approvals in hand; three invitation-only test days reviewed for staffing, water use and site impact |
 | 3 · Pavilion, water court & play garden | Only if water, noise, fire and safety reviews pass | Conditional | Each item approved on its own review; funding, permits and the dry-season water budget must still hold |
 
+## Phase 1 planting journal
+
+The homepage section `#farm-plants` zooms into the existing Phase 1 nursery, orchard and four-quarter garden. It does not change the land budget, equipment schedule, or phase gates.
+
+- **Aloe vera (proposed trial):** a few labelled, movable pots in a sunny, sheltered spot beside the planned nursery, with a free-draining medium and separate hand watering when dry. Acclimatize gradually to sun and protect from frost. Log water use, offset growth, cold damage and rot; decide whether to expand only after observing performance through hot and cold conditions. The trial is for propagation and display, not food service or gel processing.
+- **Orchard (D1):** 18 pomegranate, 14 fig, 12 olive, 10 citrus and 6 quince trees; review cultivars and rootstocks after the climate, water and soil checks.
+- **Kitchen garden (D3/D4/D6):** the 16 raised beds are shown as four groups of four. Leaf crops, roots, legumes and culinary herbs illustrate one rotation, not fixed locations or calendar dates. Pollinator strips use flowering species selected for the local site.
+
+Both images reuse concept renders; neither documents what is planted nor identifies individual plants.
+
 ## Phase 1 working plan
 
 The Phase 1 dossier on the page carries a scaled vector working plan (inline SVG, 10 px = 1 m, 25 × 200 m assumed site drawn as two 100 m lengths with 0–100–200 m chainage marks, 10 m grid, north arrow, 0–20 m scale bar, 15 numbered callouts). It is a drawing, not a survey: positions follow the concept render and are re-drawn after the survey. The same drawing is the only illustration of Phase 1 — no new AI image was generated for it.

@@ -7,8 +7,10 @@ import FarmMap from '@/components/sections/FarmMap';
 import FarmPhases from '@/components/sections/FarmPhases';
 import FarmPlayGarden from '@/components/sections/FarmPlayGarden';
 import FarmPlan from '@/components/sections/FarmPlan';
+import FarmPlants from '@/components/sections/FarmPlants';
 import FarmSequence from '@/components/sections/FarmSequence';
 import { farmCopy, farmDay, farmLinks } from '@/src/pages/farm.content';
+import { plantsCopy } from '@/src/pages/farm-plants.content';
 import type { Locale } from '@/types';
 
 export function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Metadata {
@@ -32,7 +34,10 @@ export default function HomePage({ params: { locale } }: { params: { locale: Loc
             <p className="section-label mb-4 text-gold">{farmCopy.label[locale]}</p>
             <h1 className="mb-5 max-w-none font-display text-[clamp(2.5rem,6vw,4rem)] font-light leading-tight text-linen">{farmCopy.title[locale]}</h1>
             <p className="mb-6 text-body-lg leading-relaxed text-linen/90">{farmCopy.intro[locale]}</p>
-            <a href="#farm-map" className="btn btn-primary min-h-11 hover:text-linen">{locale === 'fa' ? 'دیدن نقشهٔ سه‌بعدی' : locale === 'es' ? 'Ver mapa 3D' : 'View the 3D map'}</a>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href="#farm-map" className="btn btn-primary min-h-11 hover:text-linen">{locale === 'fa' ? 'دیدن نقشهٔ سه‌بعدی' : locale === 'es' ? 'Ver mapa 3D' : 'View the 3D map'}</a>
+              <a href="#farm-plants" className="inline-flex min-h-11 items-center text-sm font-medium text-linen underline underline-offset-4">{plantsCopy.label[locale]}</a>
+            </div>
             <p className="mt-4 text-sm font-medium text-linen/90">{farmCopy.status[locale]}</p>
           </div>
         </div>
@@ -41,6 +46,7 @@ export default function HomePage({ params: { locale } }: { params: { locale: Loc
       <FarmMap locale={locale} />
       <FarmPlayGarden locale={locale} />
       <FarmPlan locale={locale} />
+      <FarmPlants locale={locale} />
       <FarmSequence id="farm-day" title={farmCopy.day[locale]} items={localize(farmDay)} />
       <FarmPhases locale={locale} />
       <FarmEntrances locale={locale} />
