@@ -12,11 +12,8 @@ beforeEach(() => {
 it('points the English navigation at the farm sections and enquiry', () => {
   render(<Navigation locale="en" />);
   expect(screen.getByRole('link', { name: 'Heaven Flow' })).toHaveAttribute('href', '/en');
-  expect(screen.getByRole('link', { name: 'Play garden' })).toHaveAttribute('href', '/en#farm-play');
-  expect(screen.getByRole('link', { name: 'The farm plan' })).toHaveAttribute('href', '/en#farm-plan');
   expect(screen.getByRole('link', { name: 'A day on the farm' })).toHaveAttribute('href', '/en#farm-day');
   expect(screen.getByRole('link', { name: 'How we’ll start' })).toHaveAttribute('href', '/en#farm-phases');
-  expect(screen.getByRole('link', { name: 'Design study' })).toHaveAttribute('href', '/en#farm-design');
   expect(screen.getByRole('link', { name: 'Access & needs' })).toHaveAttribute('href', '/en#farm-access');
   expect(screen.getByRole('link', { name: 'Ask about the farm' })).toHaveAttribute('href', '/en/book');
 });

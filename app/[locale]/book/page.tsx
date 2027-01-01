@@ -37,7 +37,7 @@ export default function BookPage({ params: { locale } }: { params: { locale: Loc
 
   return (
     <section className="container-site max-w-2xl pb-20 pt-32">
-      <Link href={farmLinks[locale].home} className="inline-flex min-h-11 items-center underline">{farmCopy.plan[locale]}</Link>
+      <Link href={farmLinks[locale].home} className="inline-flex min-h-11 items-center underline">{farmCopy.back[locale]}</Link>
       <h1 className="mb-4 mt-4 max-w-none font-display text-display-md font-light">{farmCopy.enquiry[locale]}</h1>
       <p className="mb-8 text-soul/80">{farmCopy.enquiryNote[locale]}</p>
       {status === 'sent' ? (

@@ -47,7 +47,6 @@ export const farmZones: (FarmItem & { id: string; area: number; color: string; i
     detail: { en: 'A walled garden for a fenced padel court, one continuous walkable hedge maze — connected paths winding around the central fire courtyard, not separate hedge blocks — and a single large competition boulder. A volleyball lawn is planned at the open garden edge; the fish pond stays separate in the water court. Lighting, noise, water use and safety rules need approval before any construction.', es: 'Un jardín amurallado con pista de pádel vallada, un único laberinto de setos continuo y transitable —senderos conectados que rodean el patio central del fuego, no bloques de seto separados— y una sola gran roca de competición. En el borde abierto se prevé una pista de voleibol; el estanque de peces queda aparte, en el patio del agua. Iluminación, ruido, agua y seguridad deben aprobarse antes de construir.', fa: 'باغی محصور برای زمین پدل، یک هزارتوی پیوسته و قابل پیاده‌روی — با مسیرهای به‌هم‌پیوسته که دور حیاط مرکزی آتشدان می‌پیچند، نه تکه‌های جدا از هم — و یک صخرهٔ بزرگ مسابقه‌ای. زمین والیبال در حاشیهٔ باز باغ پیش‌بینی شده و حوضچهٔ ماهی جداگانه در حیاط آب می‌ماند. نورپردازی، سروصدا، مصرف آب و مقررات ایمنی پیش از هر ساخت‌وسازی باید تأیید شود.' } },
 ];
 
-export const farmArea = farmZones.reduce((total, zone) => total + zone.area, 0);
 export const farmLinks = {
   en: { home: '/en', book: '/en/book' },
   es: { home: '/es', book: '/es/reservar' },
@@ -59,10 +58,8 @@ export const farmCopy = {
   title: { en: 'A slower day on our family farm.', es: 'Un día sin prisas en nuestra granja familiar.', fa: 'روزی آرام در مزرعهٔ خانوادگی ما' },
   intro: { en: 'We’re re-planning our half-hectare family farm as a working agritourism garden. A walled arrival court, an orchard planted mainly with citrus, a four-quarter kitchen garden and a long farm table — lessons from Spain, Italy, France and Iran — sit beside a play garden with one continuous walkable hedge maze, a large competition boulder and a padel court.', es: 'Replanteamos nuestra granja familiar de media hectárea como un jardín agroturístico productivo. Un patio de llegada amurallado, un huerto frutal con mayoría de cítricos, una huerta de cuatro cuadrantes y una mesa larga —aprendizajes de España, Italia, Francia e Irán— conviven con un jardín de juego con un laberinto de setos continuo y transitable, una gran roca de competición y una pista de pádel.', fa: 'مزرعهٔ نیم‌هکتاری خانواده‌مان را از نو به‌عنوان یک باغ کشاورزی‌ـ‌گردشگری فعال بازطراحی می‌کنیم: حیاط ورودی دیواردار، باغستانی با غلبهٔ مرکبات، باغچهٔ چهاربخشی سبزی و سفرهٔ بلند مزرعه — برگرفته از تجربهٔ اسپانیا، ایتالیا، فرانسه و ایران — کنار باغ بازی با یک هزارتوی پیوستهٔ قابل پیاده‌روی، یک صخرهٔ بزرگ مسابقه‌ای و زمین پدل قرار می‌گیرند.' },
   status: { en: 'Concept stage · No dates on sale', es: 'En proyecto · Sin fechas a la venta', fa: 'در مرحلهٔ طراحی · بدون فروش بلیت' },
+  back: { en: 'Back to Heaven Flow', es: 'Volver a Heaven Flow', fa: 'بازگشت به هیون فلو' },
   imageNote: { en: 'Garden inspiration, not a photo of the farm.', es: 'Inspiración de jardín, no es una foto de la granja.', fa: 'نمای الهام‌بخش باغ؛ عکس مزرعه نیست.' },
-  plan: { en: 'The farm plan', es: 'El plan de la granja', fa: 'طرح مزرعه' },
-  planTitle: { en: 'Ten spaces, one working farm', es: 'Diez espacios, una granja productiva', fa: 'ده فضا، یک مزرعهٔ فعال' },
-  planNote: { en: 'Indicative land allocation from the design study, not a site survey. Access, water, soil, existing structures and required setbacks will shape the final plan.', es: 'Reparto orientativo del estudio de diseño, no un levantamiento del terreno. El acceso, el agua, el suelo, las construcciones existentes y las distancias obligatorias definirán el plan final.', fa: 'تقسیم‌بندی پیشنهادی برآمده از مطالعهٔ طراحی است، نه نقشه‌برداری زمین. راه دسترسی، آب، خاک، بناهای موجود و حریم‌های قانونی طرح نهایی را تعیین می‌کنند.' },
   day: { en: 'A day on the farm', es: 'Un día en la granja', fa: 'یک روز در مزرعه' },
   phases: { en: 'How we’ll start', es: 'Cómo empezaremos', fa: 'از کجا شروع می‌کنیم' },
   enquiry: { en: 'Ask about the farm', es: 'Consulta sobre la granja', fa: 'پرس‌وجو دربارهٔ مزرعه' },
@@ -212,59 +209,6 @@ export const farmPhaseOneChecks: Localized[] = [
   { en: 'Handwash, first-aid kit and staff-only signs in place; the family signs the gate.', es: 'Lavamanos, botiquín y carteles de solo personal colocados; la familia firma la puerta.', fa: 'شست‌وشوی دست، جعبهٔ کمک‌های اولیه و تابلوهای «فقط کارکنان» سرِ جاست؛ خانواده دروازه را امضا می‌کند.' },
 ];
 
-// Comparative design study: four farm models researched for this site.
-export type FarmSchemeScores = { working: number; water: number; cost: number; appeal: number; privacy: number };
-
-export const farmSchemeCriteria: { id: keyof FarmSchemeScores; label: Localized }[] = [
-  { id: 'working', label: { en: 'Keeps the farm productive first', es: 'Mantiene la granja productiva', fa: 'مزرعهٔ فعال در اولویت' } },
-  { id: 'water', label: { en: 'Fits a low-water site', es: 'Encaja en un terreno de poco agua', fa: 'سازگار با زمین کم‌آب' } },
-  { id: 'cost', label: { en: 'Low build and running cost', es: 'Bajo coste de obra y mantenimiento', fa: 'هزینهٔ ساخت و نگهداری کم' } },
-  { id: 'appeal', label: { en: 'Appeal for day visitors', es: 'Atractivo para visitas de día', fa: 'جذابیت برای بازدید روزانه' } },
-  { id: 'privacy', label: { en: 'Protects family privacy', es: 'Protege la privacidad familiar', fa: 'حفاظت از حریم خصوصی خانواده' } },
-];
-
-export const farmSchemes: { id: string; title: Localized; region: Localized; summary: Localized; borrow: Localized; leave: Localized; scores: FarmSchemeScores }[] = [
-  { id: 'cortijo', scores: { working: 3, water: 2, cost: 3, appeal: 4, privacy: 4 },
-    region: { en: 'Spain · Andalusia', es: 'España · Andalucía', fa: 'اسپانیا · اندلس' },
-    title: { en: 'Cortijo & patio', es: 'Cortijo y patio', fa: 'کورتیخو و حیاط اندلسی' },
-    summary: { en: 'A whitewashed family cortijo around a shaded patio: welcome courtyard, pergola, a small alberca pool and long lunches. Spanish rural tourism is built on these family-run historic houses.', es: 'Un cortijo familiar encalado en torno a un patio sombreado: patio de bienvenida, pérgola, una pequeña alberca y almuerzos largos. El turismo rural español se apoya en estas casas históricas familiares.', fa: 'کورتیخوی سفیدِ خانوادگی گرد حیاطی سایه‌دار: حیاط خوشامد، پرگولا، حوضچهٔ کوچک و ناهارهای طولانی. گردشگری روستایی اسپانیا بر همین خانه‌های تاریخیِ خانوادگی استوار است.' },
-    borrow: { en: 'Guest arrival court, shaded pergola, plunge pool, long harvest table.', es: 'Patio de llegada, pérgola sombreada, piscina pequeña y mesa larga de cosecha.', fa: 'حیاط ورودی مهمان، پرگولای سایه‌دار، حوضچهٔ کوچک و سفرهٔ بلند برداشت.' },
-    leave: { en: 'Lodging rooms and estate-scale wine tourism.', es: 'Habitaciones de alojamiento y enoturismo a escala de finca.', fa: 'اتاق‌های اقامت و گردشگری شراب در مقیاس بزرگ.' } },
-  { id: 'podere', scores: { working: 5, water: 3, cost: 3, appeal: 4, privacy: 3 },
-    region: { en: 'Italy · Tuscany', es: 'Italia · Toscana', fa: 'ایتالیا · توسکانی' },
-    title: { en: 'Agriturismo podere', es: 'Agriturismo podere', fa: 'آگری‌توریسموی پودِره' },
-    summary: { en: 'Italian law 96/2006 says an agriturismo must stay a real farm: meals, visits and recreation are complementary to the fields, and only existing rural buildings may be used. Tuscany leads the sector.', es: 'La ley italiana 96/2006 exige que el agriturismo siga siendo una granja real: comidas, visitas y ocio son complementarios de los cultivos y solo se usan edificios rurales existentes. Toscana lidera el sector.', fa: 'قانون ۹۶/۲۰۰۶ ایتالیا می‌گوید آگری‌توریسمو باید مزرعه‌ای واقعی بماند: پذیرایی، بازدید و تفریح مکمل کشت‌زار است و تنها بناهای روستایی موجود را می‌توان به کار برد. توسکانی پیشتاز این بخش است.' },
-    borrow: { en: 'Farm-first rule, long table with own produce, fattoria didattica egg and garden visits.', es: 'Regla de granja primero, mesa larga con producto propio y visitas educativas a aves de corral y huerto.', fa: 'قاعدهٔ اولویت مزرعه، سفرهٔ بلند با محصول خود مزرعه و بازدید آموزشی از ماکیان و باغچه.' },
-    leave: { en: 'Restaurant-scale kitchen and wine estate.', es: 'Cocina a escala de restaurante y bodega.', fa: 'آشپزخانه در مقیاس رستوران و تاکستان شراب.' } },
-  { id: 'ferme', scores: { working: 5, water: 4, cost: 4, appeal: 3, privacy: 4 },
-    region: { en: 'France · Provence & Loire', es: 'Francia · Provenza y Loira', fa: 'فرانسه · پروانس و لوآر' },
-    title: { en: 'Ferme pédagogique', es: 'Ferme pédagogique', fa: 'فرم پداگوژیک (مزرعهٔ آموزشی)' },
-    summary: { en: 'Labelled French farm networks (Bienvenue à la ferme, Fermes de Gîtes de France) open marked discovery trails, workshops, tastings and farm-gate sales for day visitors.', es: 'Las redes francesas con etiqueta (Bienvenue à la ferme, Fermes de Gîtes de France) abren senderos señalizados, talleres, catas y venta directa para visitantes de día.', fa: 'شبکه‌های دارای نشان فرانسه (Bienvenue à la ferme، Fermes de Gîtes de France) مسیرهای کشف نشانه‌گذاری‌شده، کارگاه، چشیدن محصول و فروش مستقیم در مزرعه را برای بازدیدکنندگان روزانه باز می‌کنند.' },
-    borrow: { en: 'Marked discovery trail, labelled plants, workshop and tasting counter, farm-gate shelf.', es: 'Sendero señalizado, carteles de plantas, taller y mostrador de cata, estantería de venta en el portón.', fa: 'مسیر کشف نشانه‌گذاری‌شده، برچسب گیاهان، کارگاه و پیشخوان چشیدن، قفسهٔ فروش در مزرعه.' },
-    leave: { en: 'Gîte lodging and camping à la ferme.', es: 'Alojamiento en gîte y camping en la granja.', fa: 'اقامتگاه گییت و کمپینگ در مزرعه.' } },
-  { id: 'bagh', scores: { working: 4, water: 3, cost: 2, appeal: 5, privacy: 5 },
-    region: { en: 'Iran · Persian garden & بوم‌گردی', es: 'Irán · Jardín persa y بوم‌گردی', fa: 'ایران · باغ ایرانی و بوم‌گردی' },
-    title: { en: 'Walled Persian garden', es: 'Jardín persa amurallado', fa: 'باغ ایرانیِ دیواردار' },
-    summary: { en: 'The classical باغ ایرانی is a walled garden with a central water channel, a pavilion and a pool; chaharbagh divides planting into four quarters. Today’s بوم‌گردی hosts guests in rural homes with local food, craft and nature.', es: 'El باغ ایرانی clásico es un jardín amurallado con canal de agua central, pabellón y estanque; el chaharbagh divide la plantación en cuatro cuadrantes. El بوم‌گردی actual aloja visitantes en casas rurales con comida, artesanía y naturaleza locales.', fa: 'باغ ایرانیِ کلاسیک، باغی دیواردار با جوی آب مرکزی، کوشک و حوض است و چهارباغ، کِشت را چهار بخش می‌کند. بوم‌گردی امروز، مهمان را در خانه‌های روستایی با غذای محلی، صنایع دستی و طبیعت میزبانی می‌کند.' },
-    borrow: { en: 'Walled garden, chaharbagh kitchen garden, central water rill and eyvan pavilion, pomegranate and fig trees, local hosting.', es: 'Jardín amurallado, huerta chaharbagh, canal central y pabellón eyván, granados e higueras, hospitalidad local.', fa: 'باغ دیواردار، باغچهٔ چهاربخشی، جوی آب مرکزی و ایوان، درختان انار و انجیر، میزبانی محلی.' },
-    leave: { en: 'Guest rooms and ticketed events.', es: 'Habitaciones de huéspedes y eventos con entrada.', fa: 'اتاق‌های مهمان و رویدادهای بلیت‌دار.' } },
-];
-
-export const farmDesign = {
-  label: { en: 'Design study', es: 'Estudio de diseño', fa: 'مطالعهٔ طراحی' },
-  nav: { en: 'Design study', es: 'Estudio de diseño', fa: 'طرح‌های مقایسه‌شده' },
-  title: { en: 'Four farm models, compared', es: 'Cuatro modelos de granja, comparados', fa: 'چهار الگوی مزرعه در مقایسه با هم' },
-  intro: { en: 'Before redrawing the farm we studied how working farms host day guests in Spain, Italy, France and Iran, with benchmarks such as La Donaira, Spannocchia, Daylesford and Babylonstoren. Each model was scored 1–5 for this half-hectare site.', es: 'Antes de redibujar la granja estudiamos cómo reciben visitantes de día las granjas de España, Italia, Francia e Irán, con referencias como La Donaira, Spannocchia, Daylesford y Babylonstoren. Cada modelo se puntuó de 1 a 5 para esta parcela de media hectárea.', fa: 'پیش از بازطراحی مزرعه بررسی کردیم که مزرعه‌های فعال در اسپانیا، ایتالیا، فرانسه و ایران چگونه مهمان روزانه می‌پذیرند؛ همراه با نمونه‌هایی مانند La Donaira، Spannocchia، Daylesford و Babylonstoren. هر الگو برای همین زمین نیم‌هکتاری از ۱ تا ۵ امتیاز گرفته است.' },
-  tableCaption: { en: 'How each model scores for this site', es: 'Puntuación de cada modelo para esta parcela', fa: 'امتیاز هر الگو برای این زمین' },
-  schemeColumn: { en: 'Model', es: 'Modelo', fa: 'الگو' },
-  borrowLabel: { en: 'What we borrow', es: 'Qué tomamos', fa: 'آنچه برمی‌داریم' },
-  leaveLabel: { en: 'What we leave out', es: 'Qué dejamos fuera', fa: 'آنچه کنار می‌گذاریم' },
-  chosenLabel: { en: 'Chosen direction', es: 'Dirección elegida', fa: 'مسیر برگزیده' },
-  chosenTitle: { en: 'A cortijo–Persian garden hybrid', es: 'Un híbrido cortijo–jardín persa', fa: 'ترکیبی از کورتیخو و باغ ایرانی' },
-  chosenBody: { en: 'The farm stays productive first (Italian model), with a walled arrival court and long table (Spanish cortijo), a four-quarter garden, water rill and eyvan (Persian garden) and a labelled discovery trail (French ferme pédagogique). No lodging: day visits only, as today.', es: 'La granja sigue siendo productiva ante todo (modelo italiano), con patio de llegada amurallado y mesa larga (cortijo español), huerta de cuatro cuadrantes, canal de agua y eyván (jardín persa) y sendero señalizado (ferme pédagogique francesa). Sin alojamiento: solo visitas de día.', fa: 'مزرعه همچنان در اولویت فعال می‌ماند (الگوی ایتالیایی)؛ کنارش حیاط ورودی دیواردار و سفرهٔ بلند (کورتیخوی اسپانیایی)، باغچهٔ چهاربخشی، جوی آب و ایوان (باغ ایرانی) و مسیر کشف نشانه‌گذاری‌شده (فرم پداگوژیک فرانسوی) قرار می‌گیرد. بدون اقامت: فقط بازدید روزانه.' },
-  scoreLabel: { en: '{n} out of 5', es: '{n} de 5', fa: '{n} از ۵' },
-} satisfies Record<string, Localized>;
-
 // Physical entrances and the inputs the family must supply before a design is fixed.
 export const farmGates: (FarmItem & { id: string })[] = [
   { id: 'guest',
@@ -301,35 +245,6 @@ export const farmAccess = {
   inputsTitle: { en: 'Inputs we need first', es: 'Datos que necesitamos primero', fa: 'داده‌هایی که نخست لازم داریم' },
   inputsNote: { en: 'Practical inputs — not a permit application. The plan will be updated as each answer arrives.', es: 'Datos prácticos, no una solicitud de permiso. El plan se actualizará según lleguen las respuestas.', fa: 'این‌ها داده‌های عملی‌اند، نه درخواست مجوز. طرح با رسیدن هر پاسخ به‌روز می‌شود.' },
 } satisfies Record<string, Localized>;
-
-export const farmPlay = {
-  label: { en: 'Play garden · Persian-garden maze · concept', es: 'Jardín de juego · laberinto de jardín persa · concepto', fa: 'باغ بازی · هزارتوی باغ ایرانی · طرح مفهومی' },
-  nav: { en: 'Play garden', es: 'Jardín de juego', fa: 'باغ بازی' },
-  title: { en: 'Padel, a Persian-garden hedge maze, a competition rock and the fire at its centre', es: 'Pádel, un laberinto de setos al estilo del jardín persa, una roca de competición y el fogón en el centro', fa: 'پدل، هزارتوی پرچین به سبک باغ ایرانی، صخرهٔ مسابقه‌ای و آتشدان در قلب آن' },
-  intro: { en: 'A walled garden for active afternoons and slow evenings. The hedge maze is laid out as a Persian garden — chahar-bagh quarters, cypress rows and clear stone walking paths — wrapping the central fire courtyard as its centrepiece, beside a fenced padel court, one large competition boulder and a planned volleyball lawn. The fish pond stays separate in the water court; the same fire courtyard also sits at the centre of the main farm rendering.', es: 'Un jardín amurallado para tardes activas y noches tranquilas. El laberinto de setos sigue el trazado de un jardín persa —cuadrantes chahar-bagh, hileras de cipreses y senderos de piedra claros— y abraza como pieza central el patio del fogón, junto a una pista de pádel vallada, una gran roca de competición y una pista de voleibol prevista. El estanque de peces queda aparte en el patio del agua; el mismo patio del fuego aparece también en el centro de la imagen principal de la granja.', fa: 'باغی دیواردار برای بعدازظهرهای پرتحرک و شب‌های آرام. هزارتوی پرچین با الگوی باغ ایرانی چیده شده است — چهار بخش چهارباغی، ردیف‌های سرو و مسیرهای سنگی روشن برای پیاده‌روی — و حیاط مرکزی آتشدان را همچون قلب خود در بر می‌گیرد؛ در کنار زمین محصور پدل، یک صخرهٔ بزرگ مسابقه‌ای و زمین والیبال پیشنهادی. حوضچهٔ ماهی جداگانه در حیاط آب می‌ماند؛ همین حیاط آتشدان در مرکز تصویر اصلی مزرعه هم دیده می‌شود.' },
-  imageAlt: { en: 'Walled Persian-garden maze at dusk: cypress rows and hedge quarters around the central circular fire courtyard, a fenced padel court on one side and hanging lanterns.', es: 'Laberinto de jardín persa amurallado al atardecer: hileras de cipreses y cuadrantes de seto en torno al patio circular del fogón, una pista de pádel vallada a un lado y farolillos colgantes.', fa: 'هزارتوی پرچین باغ ایرانی در غروب: ردیف‌های سرو و بخش‌های پرچین دور حیاط دایره‌ای آتشدان، زمین محصور پدل در یک سو و فانوس‌های آویزان.' },
-} satisfies Record<string, Localized>;
-
-// Positions are percentages of the square play-garden rendering.
-// Only features visible in the supplied rendering carry x/y and an image marker;
-// the competition boulder and volleyball lawn are concept additions not yet pictured.
-export const farmPlayFeatures: (FarmItem & { id: string; x?: number; y?: number; planned?: boolean; pictured?: boolean })[] = [
-  { id: 'padel', x: 73, y: 31, planned: false, pictured: true,
-    title: { en: 'Padel court', es: 'Pista de pádel', fa: 'زمین پدل' },
-    detail: { en: 'A fenced court beside the hedge maze, used by small groups and screened from the working farm and neighbours.', es: 'Pista vallada junto al laberinto, para grupos pequeños y aislada de la granja y de los vecinos.', fa: 'زمین محصور در کنار هزارتو، برای گروه‌های کوچک و جدا از بخش کاری مزرعه و همسایه‌ها.' } },
-  { id: 'maze', x: 20, y: 82, planned: false, pictured: true,
-    title: { en: 'Persian-garden hedge maze', es: 'Laberinto de setos del jardín persa', fa: 'هزارتوی پرچین باغ ایرانی' },
-    detail: { en: 'One connected hedge labyrinth laid out in Persian-garden quarters (chahar-bagh), with cypress rows along clear stone walking paths that wrap around the fire courtyard. Shaded seats sit along the way and the paths are lit for evening visits.', es: 'Un único laberinto de setos conectado, trazado en cuadrantes de jardín persa (chahar-bagh), con hileras de cipreses junto a senderos de piedra claros que rodean el patio del fogón. Hay asientos a la sombra y caminos iluminados para las visitas de tarde.', fa: 'یک هزارتوی واحد و به‌هم‌پیوسته از پرچین با چیدمان چهارباغ ایرانی، ردیف‌های سرو در کنار مسیرهای سنگی روشن که دور حیاط آتشدان می‌پیچد. در طول راه نشیمن‌های سایه‌دار و سنگ‌فرش روشن برای بازدید عصرگاهی هست.' } },
-  { id: 'rock', planned: false, pictured: false,
-    title: { en: 'Competition boulder', es: 'Roca de competición', fa: 'صخرهٔ بزرگ مسابقه‌ای' },
-    detail: { en: 'One large freestanding natural-stone boulder on a gravel pad for bouldering competitions — a single landmark rock, not a cluster of small stones.', es: 'Una única gran roca de piedra natural sobre una base de grava para competiciones de bloque; una sola roca emblemática, no un conjunto de piedras pequeñas.', fa: 'یک صخرهٔ بزرگ و یکپارچه از سنگ طبیعی روی بستری شنی برای مسابقات صخره‌نوردی (بولدرینگ)؛ یک صخرهٔ شاخص واحد، نه چند سنگ کوچک پراکنده.' } },
-  { id: 'fire', x: 50, y: 58, planned: false, pictured: true,
-    title: { en: 'Central fire courtyard', es: 'Patio central con fogón', fa: 'حیاط مرکزی آتشدان' },
-    detail: { en: 'A large circular fire feature with stepped stone seating at the heart of the maze — the evening gathering point, subject to fire rules and seasonal restrictions.', es: 'Un gran fogón circular con gradas de piedra en el centro del laberinto; punto de encuentro al anochecer, sujeto a normativa y restricciones de temporada.', fa: 'آتشدان بزرگ دایره‌ای با نشیمن‌های پله‌ای سنگی در دل هزارتو؛ محل گردهمایی شبانه، مشروط به مقررات آتش و محدودیت‌های فصلی.' } },
-  { id: 'volleyball', planned: true, pictured: false,
-    title: { en: 'Volleyball lawn', es: 'Pista de voleibol', fa: 'زمین والیبال' },
-    detail: { en: 'A removable net on the open garden lawn beside the court. The final position depends on the survey and a noise review.', es: 'Red extraíble en el césped abierto junto a la pista. La ubicación final depende del levantamiento y del estudio de ruido.', fa: 'تور جمع‌شدنی روی چمن باز کنار زمین. جای نهایی پس از نقشه‌برداری و بررسی سروصدا مشخص می‌شود.' } },
-];
 
 // ── Phase 1 equipment schedule ────────────────────────────────────────────────
 // Thirty-six ordered lines, grouped in six systems. Quantities are indicative and

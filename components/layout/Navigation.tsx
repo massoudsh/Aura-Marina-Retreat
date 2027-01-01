@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { farmAccess, farmCopy, farmDesign, farmLinks, farmPlay } from '@/src/pages/farm.content';
+import { farmAccess, farmCopy, farmLinks } from '@/src/pages/farm.content';
 import { LOCALES, type Locale } from '@/types';
 
 export default function Navigation({ locale }: { locale: Locale }) {
@@ -12,9 +12,6 @@ export default function Navigation({ locale }: { locale: Locale }) {
   const onEnquiry = pathname === book || pathname === encodeURI(book);
   const sections = [
     { id: 'farm-map', label: locale === 'fa' ? 'نقشهٔ سه‌بعدی' : locale === 'es' ? 'Mapa 3D' : '3D map', wide: false },
-    { id: 'farm-design', label: farmDesign.nav[locale], wide: true },
-    { id: 'farm-play', label: farmPlay.nav[locale], wide: false },
-    { id: 'farm-plan', label: farmCopy.plan[locale], wide: false },
     { id: 'farm-day', label: farmCopy.day[locale], wide: false },
     { id: 'farm-phases', label: farmCopy.phases[locale], wide: false },
     { id: 'farm-access', label: farmAccess.nav[locale], wide: true },

@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import FarmDesignOptions from '@/components/sections/FarmDesignOptions';
 import FarmEntrances from '@/components/sections/FarmEntrances';
 import FarmMap from '@/components/sections/FarmMap';
 import FarmPhases from '@/components/sections/FarmPhases';
-import FarmPlayGarden from '@/components/sections/FarmPlayGarden';
-import FarmPlan from '@/components/sections/FarmPlan';
 import FarmPlants from '@/components/sections/FarmPlants';
 import FarmSequence from '@/components/sections/FarmSequence';
 import { farmCopy, farmDay, farmLinks } from '@/src/pages/farm.content';
@@ -42,10 +39,7 @@ export default function HomePage({ params: { locale } }: { params: { locale: Loc
           </div>
         </div>
       </section>
-      <FarmDesignOptions locale={locale} />
       <FarmMap locale={locale} />
-      <FarmPlayGarden locale={locale} />
-      <FarmPlan locale={locale} />
       <FarmPlants locale={locale} />
       <FarmSequence id="farm-day" title={farmCopy.day[locale]} items={localize(farmDay)} />
       <FarmPhases locale={locale} />

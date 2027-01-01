@@ -12,7 +12,6 @@ export default function Footer({ locale }: { locale: Locale }) {
           <p className="mt-2 text-sm text-soul/80">{farmCopy.status[locale]}</p>
         </div>
         <ul className="flex flex-wrap gap-x-6">
-          <li><Link href={`${home}#farm-plan`} className="inline-flex min-h-11 items-center underline">{farmCopy.plan[locale]}</Link></li>
           <li><Link href={`${home}#farm-day`} className="inline-flex min-h-11 items-center underline">{farmCopy.day[locale]}</Link></li>
           <li><Link href={`${home}#farm-phases`} className="inline-flex min-h-11 items-center underline">{farmCopy.phases[locale]}</Link></li>
           <li><Link href={book} className="inline-flex min-h-11 items-center underline">{farmCopy.enquiry[locale]}</Link></li>
