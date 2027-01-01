@@ -1,12 +1,9 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import FarmPlayGarden from '@/components/sections/FarmPlayGarden';
 import { farmPlayFeatures } from '@/src/pages/farm.content';
 
 const pictured = farmPlayFeatures.filter(
   (feature) => typeof feature.x === 'number' && typeof feature.y === 'number',
-);
-const unpictured = farmPlayFeatures.filter(
-  (feature) => typeof feature.x !== 'number' || typeof feature.y !== 'number',
 );
 
 it('shows each pictured feature in a hover card on its numbered marker, with no side list', () => {
@@ -38,22 +35,15 @@ it('shows each pictured feature in a hover card on its numbered marker, with no 
   fireEvent.click(buttons[2]);
   expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 
-  const chips = screen.getByRole('list');
-  expect(within(chips).getAllByRole('listitem')).toHaveLength(unpictured.length);
-  for (const feature of unpictured) {
-    expect(within(chips).getByText(feature.title.en, { exact: false })).toBeInTheDocument();
-  }
-  expect(within(chips).getAllByText('Concept addition · not in this rendering', { exact: false })).toHaveLength(2);
-  expect(within(chips).getByText('Planned', { exact: false })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Open full-size rendering' })).toHaveAttribute(
-    'href',
-    '/assets/images/family-farm-play-garden.webp',
-  );
+  expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  expect(screen.queryByRole('link')).not.toBeInTheDocument();
 });
 
-it('localizes the play garden hover cards and honesty chips in Persian', () => {
+it('localizes the play garden hover cards in Persian', () => {
   render(<FarmPlayGarden locale="fa" />);
-  expect(screen.getByRole('heading', { name: 'پدل، هزارتوی پیوسته، صخرهٔ مسابقه‌ای و آتشدان در قلب آن' })).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { name: 'پدل، هزارتوی پرچین به سبک باغ ایرانی، صخرهٔ مسابقه‌ای و آتشدان در قلب آن' }),
+  ).toBeInTheDocument();
 
   const buttons = screen.getAllByRole('button');
   expect(buttons).toHaveLength(pictured.length);
@@ -63,8 +53,4 @@ it('localizes the play garden hover cards and honesty chips in Persian', () => {
   expect(screen.getByRole('tooltip')).toHaveTextContent(pictured[1].title.fa);
   expect(screen.getByRole('tooltip')).toHaveTextContent(pictured[1].detail.fa);
   fireEvent.mouseLeave(buttons[1]);
-
-  const chips = screen.getByRole('list');
-  expect(within(chips).getAllByText('افزودهٔ طرح · در این تصویر نیست', { exact: false })).toHaveLength(2);
-  expect(within(chips).getByText('پیشنهادی', { exact: false })).toBeInTheDocument();
 });

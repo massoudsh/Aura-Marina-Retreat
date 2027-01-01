@@ -107,7 +107,6 @@ export default function FarmPhases({ locale }: { locale: Locale }) {
             <div className="overflow-hidden rounded-xl border border-soul/15 bg-[#FAF7F0] p-2 sm:p-4">
               <FarmPhaseOnePlan locale={locale} />
             </div>
-            <figcaption className="mt-3 max-w-4xl text-sm leading-relaxed text-soul/70">{copy.drawingNote[locale]}</figcaption>
           </figure>
 
           <div data-block="callouts" className="mb-12">
